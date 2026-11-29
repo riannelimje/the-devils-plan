@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
@@ -30,6 +31,7 @@ import {
 } from '@/lib/exile/zones'
 
 export default function ExileHubPage() {
+  const router = useRouter()
   const reduceMotion = useReducedMotion()
   const { progress, mounted, markPrologueSeen, resetAll } = useExileProgress()
   const [prologueOpen, setPrologueOpen] = useState(false)
@@ -52,6 +54,14 @@ export default function ExileHubPage() {
   function closePrologue() {
     markPrologueSeen()
     setPrologueOpen(false)
+    setReplay(false)
+  }
+
+  function leaveExile() {
+    markPrologueSeen()
+    setPrologueOpen(false)
+    setReplay(false)
+    router.push('/?season=3')
   }
 
   function replayPrologue() {
@@ -206,6 +216,8 @@ export default function ExileHubPage() {
             <ExilePrologue
               replay={replay}
               onEnter={closePrologue}
+              onLeave={leaveExile}
+              onDoorChoice={markPrologueSeen}
               onSkip={closePrologue}
             />
           )}

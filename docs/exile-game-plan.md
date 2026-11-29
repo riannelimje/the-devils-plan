@@ -184,24 +184,20 @@ The six-day rule is canon. The 14 chambers are the floor. The player is not raci
 
 ### 4.2 The prologue
 
-A 6–8 second CSS/SVG cinematic, skippable from frame one, no video.
+A short, two-scene CSS/SVG cinematic gives the player a meaningful choice before the map. The prologue is skippable from the first scene; no video is required.
 
-| Time | What happens |
+| Scene | What happens |
 |---|---|
-| 0.0s | Pure black. A faint ember. Dust motes. |
-| 0.4s | A 1px red seam appears centre screen and breathes. |
-| 1.2s | The seam slams shut — 3px screen shake, low stone thud. |
-| 1.4s | **THE EXILE** reveals, letter-spacing collapsing from wide to tight. |
-| 1.8s | "You have been banished to the Exile." fades up. |
-| 2.3s | "Six days. Fourteen chambers. One door." |
-| 2.8s | "The floor is a language. The mural is its key." |
-| 3.2s | Button fades in. The seam continues to glow. |
-| On enter | The seam opens into the map; the wall scales 1.08 → 1; seals light in sequence. |
+| 1 · The Exile | A red seam and drifting embers introduce the setting. **THE EXILE**, the game title, and the short banishment story appear. **Choose your door** advances to the decision. **Skip prologue** goes straight to the map. |
+| 2 · The choice | Blue door on the left and red door on the right, each with distinct light and a readable label. The player can choose either door or use **Skip to map**. |
+| Red door | **Enter the Exile** opens briefly in red light, then reveals the floor map and Zone III. |
+| Blue door | **Return to Season 3** opens briefly in blue light, then returns to `/?season=3`. Exile puzzle progress remains saved. |
+| Skip or Escape | Goes directly to the Exile map from either scene. |
 
-- Plays once per browser, then skips automatically.
-- **Prologue** button in the map menu replays it.
-- **Skip prologue** is available from the first frame, fixed to the bottom of the screen.
-- `prefers-reduced-motion`: static title and lines, no shake, no particles.
+- The first-visit prologue is marked seen only after a player chooses a door or skips. Replaying from the map uses the same two scenes; skipping or pressing Escape closes it to the map.
+- **Skip prologue** stays available on the first scene; **Skip to map** stays available on the door scene.
+- `prefers-reduced-motion`: keep both door choices available and clearly labelled, without the opening animation or drifting particles.
+- Both choices use visible text as well as red/blue styling, so color is not the only cue. Keep the actions keyboard-accessible with a visible focus ring.
 - Sound is deferred to the polish pass; there is no audio yet.
 - Copy:
   > **THE EXILE**
@@ -212,10 +208,26 @@ A 6–8 second CSS/SVG cinematic, skippable from frame one, no video.
   > The floor is a language. The mural is its key.
   > Decipher the signs. Find your way out.
   >
-  > **[ Enter the Exile ]**
+  > **[ Choose your door ]**
   > `Zone 3 · The Counting Wall`
   >
   > *Skip prologue*
+
+  > If you open the blue door, your journey stops here and you return to your daily life.
+  >
+  > If you open the red door, you will be transported to the place of exile.
+  >
+  > You are given another chance to return to the game from the place of exile.
+  >
+  > This opportunity will require you to have patience to endure long adversity and God-given genius.
+  >
+  > **Which of the two doors will you choose?**
+  >
+  > **[ Blue door — Return to Season 3 ]**
+  >
+  > **[ Red door — Enter the Exile ]**
+  >
+  > *Skip to map*
 
 ### 4.3 The map
 

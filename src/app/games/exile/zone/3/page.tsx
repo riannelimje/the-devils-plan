@@ -846,7 +846,7 @@ export default function Zone3Page() {
           </div>
         </header>
 
-        <main className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
+        <main className="relative mx-auto w-full max-w-7xl touch-pan-y px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
           {/* Title */}
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
@@ -890,7 +890,7 @@ export default function Zone3Page() {
           {/* Main */}
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             {/* The wall */}
-            <section className="relative overflow-hidden rounded-2xl border border-red-900/30 bg-gradient-to-b from-zinc-950 to-black shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+            <section className="relative rounded-2xl border border-red-900/30 bg-gradient-to-b from-zinc-950 to-black shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-stone-500">
