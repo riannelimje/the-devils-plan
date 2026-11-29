@@ -13,7 +13,7 @@
  */
 
 export type GlyphKind = 'pictograph' | 'numeral'
-export type PartOfSpeech = 'noun' | 'verb' | 'numeral' | 'function'
+export type PartOfSpeech = 'noun' | 'verb' | 'numeral' | 'function' | 'adjective'
 export type PlayMode = 'freeform' | 'guided'
 
 export interface GlyphDef {
@@ -48,6 +48,20 @@ export const GLYPHS: Record<string, GlyphDef> = {
   can: { id: 'can', kind: 'pictograph', pos: 'function', meaning: 'can' },
   not: { id: 'not', kind: 'pictograph', pos: 'function', meaning: 'not' },
   with: { id: 'with', kind: 'pictograph', pos: 'function', meaning: 'with' },
+  head: { id: 'head', kind: 'pictograph', pos: 'noun', meaning: 'head' },
+  tail: { id: 'tail', kind: 'pictograph', pos: 'noun', meaning: 'tail' },
+  egg: { id: 'egg', kind: 'pictograph', pos: 'noun', meaning: 'egg' },
+  plural: { id: 'plural', kind: 'pictograph', pos: 'function', meaning: 'plural' },
+  and: { id: 'and', kind: 'pictograph', pos: 'function', meaning: 'and' },
+  become: { id: 'become', kind: 'pictograph', pos: 'verb', meaning: 'become' },
+  small: { id: 'small', kind: 'pictograph', pos: 'adjective', meaning: 'small' },
+  'num-0': {
+    id: 'num-0',
+    kind: 'numeral',
+    pos: 'numeral',
+    meaning: '0',
+    digit: 0,
+  },
   'num-2': {
     id: 'num-2',
     kind: 'numeral',
@@ -92,6 +106,12 @@ export const COUNTING_KEY: SentenceDef[] = [
     why: 'The person raises two arms — and the same numeral returns in the bird row.',
   },
   {
+    id: 'snake-0',
+    tokens: ['snake', 'has', 'num-0', 'arm'],
+    translation: 'The snake has no arms.',
+    why: 'Zero is written as an empty gap, not a sign. The snake has no arms.',
+  },
+  {
     id: 'bird-2',
     tokens: ['bird', 'has', 'num-2', 'leg'],
     translation: 'The bird has two legs.',
@@ -104,10 +124,28 @@ export const COUNTING_KEY: SentenceDef[] = [
     why: 'Four legs on the cow — the mural settles it.',
   },
   {
+    id: 'snake-head-tail',
+    tokens: ['snake', 'has', 'head', 'and', 'tail'],
+    translation: 'The snake has a head and a tail.',
+    why: 'The diamond is its head and the spiral is its tail, joined by the chevron.',
+  },
+  {
     id: 'spider-8',
     tokens: ['spider', 'has', 'num-8', 'leg'],
     translation: 'The spider has eight legs.',
     why: 'Count the spider’s legs in the mural: eight.',
+  },
+  {
+    id: 'bird-eggs',
+    tokens: ['bird', 'make', 'egg', 'plural'],
+    translation: 'The bird makes eggs.',
+    why: 'The bird makes eggs — the sign after egg marks the plural.',
+  },
+  {
+    id: 'egg-small-bird',
+    tokens: ['egg', 'become', 'small', 'bird'],
+    translation: 'The egg hatches into a small bird.',
+    why: 'The arrow is become / wake: the egg turns into a small bird.',
   },
 ]
 
@@ -208,7 +246,18 @@ export const MODES: Record<
 
 /** Signs the player must deduce in Guided mode, per inscription. */
 export const GUIDED_UNKNOWN: Record<string, string[]> = {
-  'counting-key': ['num-2', 'num-4', 'num-8'],
+  'counting-key': [
+    'num-2',
+    'num-4',
+    'num-8',
+    'head',
+    'and',
+    'tail',
+    'egg',
+    'plural',
+    'become',
+    'small',
+  ],
   'left-inscription': [
     'can',
     'sound',
@@ -230,6 +279,13 @@ export const GUIDED_UNKNOWN: Record<string, string[]> = {
  * readings players are most likely to bring from the show.
  */
 export const GUIDED_BANK: Record<string, string[]> = {
+  head: ['head', 'tail', 'fruit', 'eye'],
+  and: ['and', 'can', 'with', 'or'],
+  tail: ['tail', 'head', 'spider', 'snake'],
+  egg: ['egg', 'fruit', 'nest', 'seed'],
+  plural: ['plural', 'and', 'small', 'one'],
+  become: ['become', 'hatch', 'make', 'eat'],
+  small: ['small', 'big', 'tiny', 'large'],
   sound: ['make a sound', 'breathe', 'call', 'speak'],
   fruit: ['fruit', 'apple', 'seed', 'tree'],
   can: ['can', 'not', 'and', 'with'],
@@ -276,6 +332,14 @@ const ALIASES: Record<string, string[]> = {
   can: ['can', 'able to', 'may'],
   not: ['not', "cannot", "can't", 'no'],
   with: ['with', 'from', 'using', 'by'],
+  head: ['head', 'heads'],
+  and: ['and', '&', 'plus'],
+  tail: ['tail', 'tails'],
+  egg: ['egg', 'eggs'],
+  plural: ['plural', 's', 'many', 'more'],
+  become: ['become', 'becomes', 'hatch', 'hatches', 'turn into', 'wake', 'wake up'],
+  small: ['small', 'little', 'tiny', 'baby'],
+  'num-0': ['0', 'zero', 'none', 'no'],
   'num-2': ['2', 'two'],
   'num-4': ['4', 'four'],
   'num-8': ['8', 'eight'],
@@ -301,6 +365,8 @@ export function isUnknown(
   inscriptionId: string,
   glyphId: string
 ): boolean {
+  // Zero has no sign at all — it is an empty gap on the stone.
+  if (glyphId === 'num-0') return false
   if (mode === 'freeform') return true
   return GUIDED_UNKNOWN[inscriptionId]?.includes(glyphId) ?? false
 }

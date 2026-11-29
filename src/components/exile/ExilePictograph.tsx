@@ -48,8 +48,8 @@ export function ExilePictograph({
             stroke="none"
           />
           <path d="M14 54 H86" />
-          <path d="M28 54 V76 M50 54 V88 M72 54 V76" />
-          <path d="M22 76 H34 M66 76 H78" />
+          <path d="M30 54 V78 M64 54 V78" />
+          <path d="M22 78 H38 M56 78 H72" />
         </>
       )}
 
@@ -96,20 +96,19 @@ export function ExilePictograph({
         </>
       )}
 
-      {/* arm — squared U with the small hand-hook at the top right */}
+      {/* arm — noun bar over a squared arch with inward hooks */}
       {id === 'arm' && (
         <>
           <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M30 30 V76 H70 V30" />
-          <path d="M70 30 H80" />
+          <path d="M26 28 H74 M30 28 V72 H42 M70 28 V72 H58" />
         </>
       )}
 
-      {/* has — verb marker over three counting strokes */}
+      {/* has — verb dot over two counting strokes */}
       {id === 'has' && (
         <>
           <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
-          <path d="M34 36 V82 M50 36 V82 M66 36 V82" />
+          <path d="M40 34 V82 M60 34 V82" />
         </>
       )}
 
@@ -202,6 +201,50 @@ export function ExilePictograph({
 
       {/* with — the unmarked instrument zigzag */}
       {id === 'with' && <path d="M24 32 H44 L32 72 H76" />}
+
+      {/* and — the unmarked chevron, shared with "can" */}
+      {id === 'and' && <path d="M28 62 L50 28 L72 62" />}
+
+      {/* head — noun bar over the diamond head */}
+      {id === 'head' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <path d="M50 30 L70 56 L50 82 L30 56 Z" />
+        </>
+      )}
+
+      {/* tail — the plain spiral */}
+      {id === 'tail' && (
+        <path d="M34 34 Q54 22 70 38 Q78 56 58 64 Q40 70 38 54 Q38 42 50 42" />
+      )}
+
+      {/* egg — noun bar over an oval with its yolk */}
+      {id === 'egg' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <ellipse cx="50" cy="58" rx="19" ry="26" />
+          <circle cx="50" cy="58" r="4" fill="currentColor" stroke="none" />
+        </>
+      )}
+
+      {/* plural — the six-rayed marker */}
+      {id === 'plural' && (
+        <path d="M50 28 V72 M31 39 L69 61 M69 39 L31 61" />
+      )}
+
+      {/* become — the unmarked arrow */}
+      {id === 'become' && (
+        <path d="M24 52 H74 M60 38 L74 52 L60 66" />
+      )}
+
+      {/* small — noun bar over a small enclosed mark */}
+      {id === 'small' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <rect x="34" y="34" width="32" height="32" rx="3" />
+          <circle cx="50" cy="50" r="4" fill="currentColor" stroke="none" />
+        </>
+      )}
     </svg>
   )
 }

@@ -137,6 +137,13 @@ function GlyphTile({
   const assigned = assignments[token]
   const interactive = unknown && !resolved
 
+  // Zero is written as an empty gap on the stone, not as a sign or a box.
+  if (token === 'num-0') {
+    return (
+      <div className="w-[4.25rem] shrink-0 sm:w-20" aria-label="blank: zero" />
+    )
+  }
+
   if (mode === 'freeform') {
     return (
       <div className="flex w-[4.25rem] shrink-0 flex-col items-center gap-2 pt-1.5 sm:w-20">
@@ -813,7 +820,7 @@ export default function Zone3Page() {
     return all
   }, [mode, assignments])
 
-  const keyResolved = resolvedByInscription['counting-key'].size === 4
+  const keyResolved = resolvedByInscription['counting-key'].size === 8
   const leftResolved = resolvedByInscription['left-inscription'].size === 8
   const keySolved = resolvedByInscription['counting-key'].size
   const leftSolved = resolvedByInscription['left-inscription'].size
@@ -972,10 +979,10 @@ export default function Zone3Page() {
               <span className="text-sm text-stone-600">/ 2 inscriptions</span>
             </div>
             <div className="flex-1">
-              <ProgressBar value={totalSolved} max={12} />
+              <ProgressBar value={totalSolved} max={16} />
             </div>
             <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
-              <span>{keySolved}/4 counting key</span>
+              <span>{keySolved}/8 counting key</span>
               <span className="text-stone-700">·</span>
               <span>{leftSolved}/8 left block</span>
             </div>
@@ -1001,7 +1008,7 @@ export default function Zone3Page() {
               <InscriptionPanel
                 inscription={INSCRIPTIONS[1]}
                 label="Inscription II"
-                unlocked={keyResolved}
+                unlocked
                 mode={mode}
                 assignments={assignments}
                 resolvedIds={resolvedByInscription['left-inscription']}
@@ -1073,7 +1080,7 @@ export default function Zone3Page() {
                       <Lock className="h-3.5 w-3.5 text-stone-600" />
                     )}
                     Left inscription{' '}
-                    {leftResolved ? 'read' : keyResolved ? 'open' : 'sealed'}
+                    {leftResolved ? 'read' : 'open'}
                   </li>
                 </ul>
               </section>
@@ -1123,7 +1130,7 @@ export default function Zone3Page() {
         <div aria-live="polite" className="sr-only">
           {allSolved
             ? 'Zone III read. Both inscriptions complete.'
-            : `${inscriptionsDone} of 2 inscriptions read. ${totalSolved} of 12 sentences read.`}
+            : `${inscriptionsDone} of 2 inscriptions read. ${totalSolved} of 16 sentences read.`}
         </div>
 
         <AnimatePresence>

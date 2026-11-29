@@ -70,7 +70,31 @@ Cross-checked against the episode 6 decode, Stella Jang's language lecture, and 
 - **`열매` is fruit**, not specifically an apple. The mural draws fruit on the tree, but the glyph is generic.
 - **Line 8's subject is the bird**, not the snake. One fan write-up says snake, but the glyph is the bird sign, the structured fan glossary/lesson gives "the bird builds a nest from the tree," and the mural shows the nest in the tree. Treat the write-up's `뱀` as a misread.
 
-These eight lines are **Inscription II** of Zone 3. They are confirmed but not yet implemented in the game.
+These eight lines are **Inscription II** of Zone 3, implemented alongside the right block.
+
+## Zone 3 — the right counting key (confirmed readings)
+
+Also cross-checked against the [episode 6 write-up](https://m.blog.naver.com/glassy_yun/224482632634) and a [contemporary discussion](https://gall.dcinside.com/mini/board/view/?id=devilsplans3&no=34693). Row order follows the stone from top to bottom:
+
+| # | Exile | English |
+|---|---|---|
+| 1 | person · has · 2 · arm | The person has two arms. |
+| 2 | snake · has · **0** · arm | The snake has no arms. |
+| 3 | bird · has · 2 · leg | The bird has two legs. |
+| 4 | cow · has · 4 · leg | The cow has four legs. |
+| 5 | snake · has · head · and · tail | The snake has a head and a tail. |
+| 6 | spider · has · 8 · leg | The spider has eight legs. |
+| 7 | bird · make · egg · plural | The bird makes eggs. |
+| 8 | egg · become · small · bird | The egg hatches into a small bird. |
+
+**Notes:**
+
+- **Zero is an empty gap**, not a glyph — row 2 has no sign between `has` and `arm`.
+- Row 5's chevron is **and** (와), not the `can` auxiliary; the diamond is **head** and the spiral is **tail**.
+- Row 7's last sign is the **plural** marker, so it reads "eggs."
+- Row 8's arrow is **become / wake up** (깨어나다, also read as 향하다), so "the egg hatches into a small bird" is right. Your "egg become small bird" was correct.
+
+Glyph drawings in the game now follow these stone shapes: noun bar above nouns, verb dot above verbs, and no marker on function words.
 
 ## Corrections applied to the POC
 

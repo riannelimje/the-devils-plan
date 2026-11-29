@@ -44,8 +44,8 @@ The existing pictographs cover person, bird, cow, arm, leg, has and the numerals
 
 - Data moves into `src/lib/exile/zone3.ts` so the frozen POC keeps its own data source.
 - `INSCRIPTIONS` holds two entries:
-  - `counting-key` — the four existing rows.
-  - `left-inscription` — the eight new rows, **locked until the counting key is read**.
+  - `counting-key` — now the **full eight-row right block**, in stone order.
+  - `left-inscription` — the eight-row left block, in stone order. **Both are always visible; neither is locked.**
 - Zone 3 is READ only when both inscriptions are complete.
 - Assignments stay global across both inscriptions: one glyph, one meaning, everywhere.
 
@@ -90,7 +90,7 @@ Nudges are **Guided only**. Freeform still gets zero hints.
 - A Guided picker shows the glyph, the number of rows it appears in, and a **1–9 shortcut** for bank options.
 - Choosing a wrong option leaves the row unsolved and may reveal a nudge; choosing correctly propagates the reading to every row, as before.
 - A **"Cross-check"** button in the Guided panel opens the plate viewer at a relevant chamber, turning comparison into an explicit move rather than a hidden feature.
-- Progress reads `2 inscriptions · 3/4 rows + 0/8 rows`, so both stages are visible.
+- Progress reads `2 inscriptions · 0/8 right + 0/8 left`, so both halves are visible side by side.
 
 ### 3.4 What stays the same
 
@@ -115,7 +115,7 @@ The POC (`/games/exile/poc`) is frozen and keeps using `src/lib/exilePoc.ts`.
 
 ## 5. Acceptance checks
 
-- Counting key still solves with 4 rows; left block unlocks afterwards.
+- The right counting key solves with all 8 rows; the left block is visible and playable from the start.
 - All 8 new rows solve with typed readings in Freeform.
 - Guided bank for `sound` includes "breathe"; choosing it does not solve a row and surfaces the evidence nudge.
 - Guided bank for `fruit` includes "apple"; choosing it does not solve the person-eats row.

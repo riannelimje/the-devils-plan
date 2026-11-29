@@ -108,12 +108,12 @@ The Zone 3 panel has three blocks:
 
 1. **Left inscription** — eight lines about sound, eating, and nest-building. Readings are now confirmed in [`docs/exile-language.md`](./exile-language.md) and still need to be implemented as Inscription II.
 2. **Centre mural** — the creatures and the tree, drawn at large in the rubbing.
-3. **Right counting key** — the rows the POC currently implements.
+3. **Right counting key** — eight rows, confirmed from the show and the fan transcriptions (see `docs/exile-language.md`). The original POC only had four of them.
 
-The POC implements the **right counting key** only: `person has 2 arms`, `bird has 2 legs`, `cow has 4 legs`, `spider has 8 legs`. That is **Inscription I** of Zone 3, not the whole zone.
+The full counting key: person 2 arms, snake 0 arms, bird 2 legs, cow 4 legs, snake head and tail, spider 8 legs, bird makes eggs, egg hatches into a small bird. Together with the left block it makes Zone 3 complete.
 
 - Zone 3 progress should read `1/2 inscriptions` until the left block is added.
-- The counting key can be completed on its own; the completion state says: *"Counting key read. The left inscription is still being transcribed."*
+- Both inscriptions are always visible and playable; neither is gated behind the other. Zone 3 is READ when both are complete.
 - Zone 3 is fully complete when both inscriptions are read.
 - This gives the map a natural "in progress" state and a reason to return.
 
@@ -291,15 +291,15 @@ A short, two-scene CSS/SVG cinematic gives the player a meaningful choice before
 
 **Zone 3 completion:**
 
-- When the counting key is 4/4: *"Counting key read. The left inscription is still being transcribed — return when the stone is ready."*
-- Zone progress becomes `1/2`; the map shows IN PROGRESS, not READ.
-- When the left block is added and read: **ZONE 3 READ**, the chamber line, and the map updates.
+- When the counting key is 8/8 the reading log marks it read; the left block stays open beside it.
+- Zone progress becomes `1/2`, then **ZONE 3 READ** at `2/2`.
+- Both inscriptions are always visible — no unlock gate.
 
 **The left block:**
 
 - Eight lines, confirmed in [`docs/exile-language.md`](./exile-language.md): bird/person can make a sound, fruit cannot, person eats fruit, cow eats grass, bird eats spider, snake eats bird, bird builds a nest from a tree.
 - **Not "breathe"** — the verb is 소리내다, "make a sound." The last line's subject is the bird.
-- Built as **Inscription II** — see [`docs/exile-zone3-build.md`](./exile-zone3-build.md). It unlocks when the counting key reads, and Zone 3 is READ when both inscriptions are complete.
+- Built as **Inscription II** — see [`docs/exile-zone3-build.md`](./exile-zone3-build.md). It is always visible, and Zone 3 is READ when both inscriptions are complete.
 
 ### 4.5 Locked zones
 
