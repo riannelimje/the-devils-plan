@@ -2,7 +2,7 @@
 
 **Status:** Phase 1 built. The hub (`/games/exile`), prologue, 14-zone map, chamber ledger, and Zone 3 chamber (`/games/exile/zone/3`) are live. Zone 3 is 1/2 inscriptions; the other 13 chambers are sealed or in transcription.
 **Last updated:** 2026-11-29
-**Related:** [`docs/exile-language.md`](./exile-language.md) — canonical language notes from Stella Jang's lecture.
+**Related:** [`docs/exile-language.md`](./exile-language.md) — canonical language notes · [`docs/exile-zone3-build.md`](./exile-zone3-build.md) — Inscription II and Guided 2.0 plan.
 **Routes:** `/games/exile` (hub) · `/games/exile/zone/3` (live chamber) · `/games/exile/poc` (dev reference)
 
 ---
@@ -106,7 +106,7 @@ Its four colours (red / purple / blue / white) can later group the zones into fo
 
 The Zone 3 panel has three blocks:
 
-1. **Left inscription** — eight lines about sound, eating, building, etc. (translations pending confirmation).
+1. **Left inscription** — eight lines about sound, eating, and nest-building. Readings are now confirmed in [`docs/exile-language.md`](./exile-language.md) and still need to be implemented as Inscription II.
 2. **Centre mural** — the creatures and the tree, drawn at large in the rubbing.
 3. **Right counting key** — the rows the POC currently implements.
 
@@ -297,9 +297,9 @@ A short, two-scene CSS/SVG cinematic gives the player a meaningful choice before
 
 **The left block:**
 
-- Eight lines about sound, eating, building, etc.
-- Add it as **Inscription II** when the translations are confirmed.
-- Until then, show it as a sealed sub-panel: *"The left inscription is in transcription."*
+- Eight lines, confirmed in [`docs/exile-language.md`](./exile-language.md): bird/person can make a sound, fruit cannot, person eats fruit, cow eats grass, bird eats spider, snake eats bird, bird builds a nest from a tree.
+- **Not "breathe"** — the verb is 소리내다, "make a sound." The last line's subject is the bird.
+- Built as **Inscription II** — see [`docs/exile-zone3-build.md`](./exile-zone3-build.md). It unlocks when the counting key reads, and Zone 3 is READ when both inscriptions are complete.
 
 ### 4.5 Locked zones
 
@@ -544,14 +544,15 @@ Track: `prologue_start`, `prologue_complete`, `prologue_skip`, `zone_open`, `row
 
 **Delivered:** card → prologue → map → Zone 3. Thirteen chambers visibly sealed or in transcription.
 
-### Phase 2 — Zone 3 (the "game" layer) — **mostly done**
+### Phase 2 — Zone 3 (the "game" layer) — **done**
 
 - New layout, larger inputs, mural lightbox, dictionary drawer — **done**.
 - Partial completion (`1/2 inscriptions`) — **done**.
 - Persistence and reset — **done**.
 - Freeform default + guided alternative with confirm-on-switch — **done**.
 - `aria-live` progress announcements — **done**.
-- **Remaining:** mobile bottom-sheet input, stamp/dust row animation, and the left inscription when translations arrive.
+- Inscription II and Guided 2.0 are built; see [`docs/exile-zone3-build.md`](./exile-zone3-build.md).
+- **Remaining:** mobile bottom-sheet input and stamp/dust row animation.
 
 ### Phase 3 — Polish — **not started**
 
@@ -578,7 +579,7 @@ Track: `prologue_start`, `prologue_complete`, `prologue_skip`, `zone_open`, `row
 
 **Finish Zone 3, then release Zone 4.**
 
-1. Get the confirmed 8-line translations for the left inscription and add it as Inscription II. That makes Zone 3 fully readable and gives the map its first READ chamber.
+1. Add the confirmed 8-line left inscription as Inscription II (readings in [`docs/exile-language.md`](./exile-language.md)). That makes Zone 3 fully readable and gives the map its first READ chamber.
 2. Add the remaining Zone 3 polish: mobile bottom-sheet input, row stamp/dust animation.
 3. Build Zone 4 (God's Test) and link it to `/games/magicSquare` as the Trial of God.
 4. Then continue through the release order: 8 → 14 → 9 → 10 → 11 → 12 → 13 → 1 → 2 → 5 → 6 → Zone 7.
@@ -589,13 +590,12 @@ The shell no longer blocks any of this; each release only needs a panel crop, co
 
 ## 10. Open questions
 
-1. **Zone 3 left block:** send the confirmed 8-line translations when ready.
-2. **Sound:** add a low drone / stone thud in polish, or leave the game silent?
-3. **Magic Square:** confirm the Zone 4 → `/games/magicSquare` link and the door payoff at 14/14.
-4. **Release order:** is 3 → 4 → 8 → 14 → 9 → 10 → 11 → 12 → 13 → 1 → 2 → 5 → 6 → 7 okay?
-5. **POC:** keep `/games/exile/poc` as a hidden reference, or redirect it to `/games/exile/zone/3`?
+1. **Sound:** add a low drone / stone thud in polish, or leave the game silent?
+2. **Magic Square:** confirm the Zone 4 → `/games/magicSquare` link and the door payoff at 14/14.
+3. **Release order:** is 3 → 4 → 8 → 14 → 9 → 10 → 11 → 12 → 13 → 1 → 2 → 5 → 6 → 7 okay?
+4. **POC:** keep `/games/exile/poc` as a hidden reference, or redirect it to `/games/exile/zone/3`?
 
-Settled: The Center is **Zone 7** (13 panels + compass = 14 zones); the blank panel has no number; numbering runs continuously 1–14; the updated names (4 God's Test, 8 The Numbers, 14 The Three Faces, 7 The Center) are in use; there is no protocol/archive split; all chambers are equal.
+Settled: The Center is **Zone 7** (13 panels + compass = 14 zones); the blank panel has no number; numbering runs continuously 1–14; the updated names (4 God's Test, 8 The Numbers, 14 The Three Faces, 7 The Center) are in use; there is no protocol/archive split; all chambers are equal; Zone 3's left inscription readings are confirmed (make a sound, not breathe — see `docs/exile-language.md`).
 
 ---
 
@@ -609,5 +609,7 @@ Settled: The Center is **Zone 7** (13 panels + compass = 14 zones); the blank pa
 - Added `src/lib/exile/zones.ts` and `src/lib/exile/progress.ts`.
 - Added all 14 plates to `public/images/exile/zones/` and `ZonePictures`, a swipeable comparison viewer reachable from the hub, any chamber sheet, and Zone 3. It includes sealed chambers so signs can be matched across the wall. Zone 2 is a lower-res gold crop; the other 13 are high-res blue rubbings.
 - Renumbered The Center to **Zone 7** so the map, ledger, and plate viewer all run 1–14 with no gap; the blank floor panel remains unnumbered. Chamber sheets label the release order as "Next release" to avoid confusing it with numeric order.
+- Confirmed Zone 3's left inscription from episode 6 sources and corrected the readings: the verb is **make a sound (소리내다)**, not breathe; the object is generic **fruit**; the last line's subject is the **bird**. Recorded in `docs/exile-language.md`.
+- Built Inscription II and Guided 2.0: `src/lib/exile/zone3.ts`, twelve new traced glyphs, per-glyph word banks with decoys ("breathe", "apple"), evidence nudges, cross-check plate link, two-stage progression, and full Zone 3 READ completion. Plan in `docs/exile-zone3-build.md`.
 - Verified in browser: prologue → map → Zone 3; all four rows resolve; refresh persists; the card and map reflect `1/2`; locked sheets show the caveat; Guided mode deduces numerals; the plate viewer opens at the right chamber from all three entry points and responds to arrows, filmstrip, and Escape; no console errors. `tsc` and ESLint pass.
 - The POC at `/games/exile/poc` remains untouched as a dev reference.

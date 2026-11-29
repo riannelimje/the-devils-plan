@@ -48,6 +48,30 @@ Source: Stella Jang's lecture *유배지 고고학자 스텔라장 | 유배지�
 - The **spiral glyph is plural (like English -s), not past tense** [16:08].
 - "Every colour you like": with no words for *every* or *like*, use a sum/combine concept for "all" and a smile gesture (eyes adjusted so they are not colour dots) for "like" [18:16].
 
+## Zone 3 — the left inscription (confirmed readings)
+
+Cross-checked against the episode 6 decode, Stella Jang's language lecture, and two independent fan transcriptions
+([write-up](https://m.blog.naver.com/glassy_yun/224482632634), [glossary](https://yubaeji-quiz.xyz/glossary), [rules](https://yubaeji-quiz.xyz/learn)):
+
+| # | Exile | English |
+|---|---|---|
+| 1 | bird · can · make-a-sound | The bird can make a sound. |
+| 2 | person · can · make-a-sound | The person can make a sound. |
+| 3 | fruit · can · not · make-a-sound | The fruit cannot make a sound. |
+| 4 | person · eat · fruit | The person eats fruit. |
+| 5 | cow · eat · grass | The cow eats grass. |
+| 6 | bird · eat · spider | The bird eats the spider. |
+| 7 | snake · eat · bird | The snake eats the bird. |
+| 8 | bird · make · nest · with · tree | The bird builds a nest from the tree. |
+
+**Corrections to the initial guess:**
+
+- **"breathe" is wrong.** The verb is **소리내다 — to make a sound / to vocalize** (glossary: zones 3, 12, 13, 15). The same verb appears in the black-hole clue, "when the bird makes a sound six times…" The `can` marker is the uncapped chevron and `not` is derived from `없다`.
+- **`열매` is fruit**, not specifically an apple. The mural draws fruit on the tree, but the glyph is generic.
+- **Line 8's subject is the bird**, not the snake. One fan write-up says snake, but the glyph is the bird sign, the structured fan glossary/lesson gives "the bird builds a nest from the tree," and the mural shows the nest in the tree. Treat the write-up's `뱀` as a misread.
+
+These eight lines are **Inscription II** of Zone 3. They are confirmed but not yet implemented in the game.
+
 ## Corrections applied to the POC
 
 - **person = the triangle sign; bird = the diamond-headed figure with outspread wings and dangling legs.**

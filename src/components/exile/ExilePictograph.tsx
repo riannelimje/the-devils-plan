@@ -113,7 +113,7 @@ export function ExilePictograph({
         </>
       )}
 
-      {/* eats — verb marker over a lined vessel */}
+      {/* eats — verb marker over a lined vessel (POC) */}
       {id === 'eats' && (
         <>
           <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
@@ -122,6 +122,86 @@ export function ExilePictograph({
           <path d="M30 52 H20 M70 52 H80" />
         </>
       )}
+
+      {/* can — the unmarked chevron auxiliary */}
+      {id === 'can' && <path d="M26 62 L50 28 L74 62" />}
+
+      {/* sound — verb marker over a sounding vessel */}
+      {id === 'sound' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <rect x="32" y="32" width="36" height="44" rx="3" />
+          <path d="M42 46 H58 M42 58 H58" />
+        </>
+      )}
+
+      {/* not — the negation spiral */}
+      {id === 'not' && (
+        <path d="M34 30 Q54 20 70 34 Q76 52 58 60 Q40 64 38 50 Q38 38 50 38 Q60 38 60 48" />
+      )}
+
+      {/* fruit — noun marker over a round fruit on a stem */}
+      {id === 'fruit' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <circle cx="50" cy="58" r="18" />
+          <path d="M50 40 V28 M50 28 Q62 24 66 32" />
+        </>
+      )}
+
+      {/* grass — noun marker over two tufts */}
+      {id === 'grass' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <path d="M22 80 L38 38 L50 80 M50 80 L64 34 L80 80" />
+        </>
+      )}
+
+      {/* tree — noun marker over a trunk and branches */}
+      {id === 'tree' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <path d="M50 84 V42 M50 50 L26 26 M50 50 L74 26 M50 66 L32 50 M50 66 L68 50" />
+        </>
+      )}
+
+      {/* nest — noun marker over a woven bowl */}
+      {id === 'nest' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <path d="M26 50 Q50 82 74 50 M26 50 H74" />
+          <path d="M38 62 L44 50 M50 66 V50 M62 62 L56 50" />
+        </>
+      )}
+
+      {/* snake — noun marker over a coiled snake */}
+      {id === 'snake' && (
+        <>
+          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
+          <path d="M64 28 Q44 22 44 40 Q44 54 60 56 Q76 58 76 72 Q76 84 56 84" />
+          <circle cx="66" cy="28" r="3" fill="currentColor" stroke="none" />
+        </>
+      )}
+
+      {/* eat — verb marker over an open mouth */}
+      {id === 'eat' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M26 40 Q50 22 74 40 Q50 78 26 40 Z" />
+          <path d="M38 44 L42 54 M50 44 V56 M62 44 L58 54" />
+        </>
+      )}
+
+      {/* make — verb marker over a shaping tool */}
+      {id === 'make' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M26 72 L50 32 L74 72 M38 56 H62" />
+        </>
+      )}
+
+      {/* with — the unmarked instrument zigzag */}
+      {id === 'with' && <path d="M24 32 H44 L32 72 H76" />}
     </svg>
   )
 }

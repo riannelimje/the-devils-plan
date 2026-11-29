@@ -49,11 +49,13 @@ export function ExileCardVisual() {
           The floor is a language.
         </p>
         <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300/80">
-          {countingRead
-            ? 'Counting key read · 1/2 inscriptions'
-            : done > 0
-              ? `${done}/2 inscriptions read`
-              : 'Counting key awaits'}
+          {done >= 2
+            ? 'Zone III read · 2/2 inscriptions'
+            : countingRead
+              ? 'Counting key read · 1/2 inscriptions'
+              : done > 0
+                ? `${done}/2 inscriptions read`
+                : 'Counting key awaits'}
         </p>
       </div>
     </div>
