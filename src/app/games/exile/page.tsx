@@ -170,8 +170,8 @@ export default function ExileHubPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_380px]">
-            <div>
+          <div className="mt-10 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="min-w-0">
               <ExileMap
                 progress={progress}
                 selectedId={selected?.id ?? null}
@@ -179,7 +179,7 @@ export default function ExileHubPage() {
               />
             </div>
 
-            <aside className="space-y-4">
+            <aside className="min-w-0 space-y-4">
               <CenterCard progress={progress} onSelect={setSelected} />
               <TransmissionLog />
               <ChamberLedger

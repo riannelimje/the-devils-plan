@@ -154,7 +154,7 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
 
       {/* Caption */}
       <div className="mt-3 flex min-h-5 flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-        <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
+        <p className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
           {caption ? (
             <>
               <span className="text-amber-400/80">Zone {caption.number}</span>

@@ -88,7 +88,7 @@ export function ZonePictures({
               <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-amber-400/80">
                 The Exile · chamber plates
               </p>
-              <h2 className="truncate font-serif text-lg text-stone-100 sm:text-xl">
+              <h2 className="font-serif text-base leading-tight text-stone-100 sm:text-xl">
                 {label} <span className="text-stone-500">·</span> {zone.name}
               </h2>
             </div>

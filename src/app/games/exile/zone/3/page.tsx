@@ -135,7 +135,7 @@ function GlyphTile({
   /* Freeform: every sign gets an empty box you type into. */
   if (mode === 'freeform') {
     return (
-      <div className="flex w-[4.25rem] shrink-0 flex-col items-center gap-2 pt-1.5 sm:w-20">
+      <div className="flex w-[2.875rem] shrink-0 flex-col items-center gap-2 pt-1.5 min-[360px]:w-[3.25rem] sm:w-20">
         <span
           className={cn(
             'flex h-10 w-10 items-center justify-center sm:h-12 sm:w-12',
@@ -194,7 +194,7 @@ function GlyphTile({
           : glyph.meaning
       }
       className={cn(
-        'group flex w-[4.25rem] shrink-0 flex-col items-center gap-2 rounded-lg pt-1.5 outline-none sm:w-20',
+        'group flex w-[2.875rem] shrink-0 flex-col items-center gap-2 rounded-lg pt-1.5 outline-none min-[360px]:w-[3.25rem] sm:w-20',
         'focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950',
         interactive ? 'cursor-pointer' : 'cursor-default'
       )}
@@ -260,7 +260,7 @@ function SentenceRow({
           : 'border-white/[0.06] bg-white/[0.015]'
       )}
     >
-      <div className="flex flex-wrap items-end gap-1.5 sm:gap-2.5">
+      <div className="flex flex-wrap items-end gap-1 min-[360px]:gap-1.5 sm:gap-2.5">
         <span className="mr-1 hidden self-center font-mono text-[10px] text-gray-600 sm:block">
           {String(index + 1).padStart(2, '0')}
         </span>
