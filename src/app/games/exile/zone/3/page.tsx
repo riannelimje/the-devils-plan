@@ -332,10 +332,11 @@ function SentenceRow({
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const DICTIONARY_GROUPS: { label: string; ids: string[] }[] = [
-  { label: 'Nouns', ids: ['person', 'bird', 'cow', 'spider', 'snake', 'fruit', 'grass', 'tree', 'nest', 'leg', 'arm'] },
-  { label: 'Verbs', ids: ['has', 'eat', 'sound', 'make'] },
-  { label: 'Functions', ids: ['can', 'not', 'with'] },
-  { label: 'Numerals', ids: ['num-2', 'num-4', 'num-8'] },
+  { label: 'Nouns', ids: ['person', 'bird', 'cow', 'spider', 'snake', 'fruit', 'grass', 'tree', 'nest', 'head', 'tail', 'egg', 'leg', 'arm'] },
+  { label: 'Verbs', ids: ['has', 'eat', 'sound', 'make', 'become'] },
+  { label: 'Functions', ids: ['can', 'not', 'with', 'and', 'many'] },
+  { label: 'Adjectives', ids: ['small'] },
+  { label: 'Numerals', ids: ['num-0', 'num-2', 'num-4', 'num-8'] },
 ]
 
 function DictionaryDrawer({

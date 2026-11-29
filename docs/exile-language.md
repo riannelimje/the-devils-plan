@@ -45,7 +45,7 @@ Source: Stella Jang's lecture *유배지 고고학자 스텔라장 | 유배지�
 - A single line of Exile packs what takes a block of Korean with line breaks [14:37].
 - The small lexicon makes nuance hard without inventing terms — like expanding Tolkien's Elvish [14:55].
 - **Past tense:** `can` exists but past tense does not. Stella proposes a "cannot go backward / past" marker for `could` [15:58].
-- The **spiral glyph is plural (like English -s), not past tense** [16:08].
+- The **wind-swirl glyph means many / plural (like English -s), not past tense** [16:08].
 - "Every colour you like": with no words for *every* or *like*, use a sum/combine concept for "all" and a smile gesture (eyes adjusted so they are not colour dots) for "like" [18:16].
 
 ## Zone 3 — the left inscription (confirmed readings)
@@ -84,14 +84,14 @@ Also cross-checked against the [episode 6 write-up](https://m.blog.naver.com/gla
 | 4 | cow · has · 4 · leg | The cow has four legs. |
 | 5 | snake · has · head · and · tail | The snake has a head and a tail. |
 | 6 | spider · has · 8 · leg | The spider has eight legs. |
-| 7 | bird · make · egg · plural | The bird makes eggs. |
+| 7 | bird · make · egg · many | The bird makes many eggs. |
 | 8 | egg · become · small · bird | The egg hatches into a small bird. |
 
 **Notes:**
 
 - **Zero is an empty gap**, not a glyph — row 2 has no sign between `has` and `arm`.
 - Row 5's chevron is **and** (와), not the `can` auxiliary; the diamond is **head** and the spiral is **tail**.
-- Row 7's last sign is the **plural** marker, so it reads "eggs."
+- Row 7's last sign is the wind-swirl **many** marker (also serving as plural), so it reads "many eggs."
 - Row 8's arrow is **become / wake up** (깨어나다, also read as 향하다), so "the egg hatches into a small bird" is right. Your "egg become small bird" was correct.
 
 Glyph drawings in the game now follow these stone shapes: noun bar above nouns, verb dot above verbs, and no marker on function words.

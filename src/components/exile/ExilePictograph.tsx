@@ -8,17 +8,22 @@ interface ExilePictographProps {
 }
 
 /**
- * Exile pictographs, traced from the Zone 3 stele.
+ * Exile pictographs traced from the Zone 3 rubbing.
  *
- * Each sign keeps the part-of-speech marker that is engraved above it in the
- * real script: a horizontal bar for nouns, a dot for verbs. The numerals live
- * in `components/ExileGlyph.tsx`.
+ * A bar above a root marks a noun; a dot marks a verb; a slash marks an
+ * adjective; function words carry no marker. Shapes follow the stone: for
+ * example `can` is two up-arrows, `many` is the wind swirl, and `eat` is a 日
+ * whose middle stroke runs out past the frame.
  */
 export function ExilePictograph({
   id,
   className,
   strokeWidth = 5.5,
 }: ExilePictographProps) {
+  const nounBar = (
+    <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
+  )
+
   return (
     <svg
       viewBox="0 0 100 100"
@@ -30,10 +35,10 @@ export function ExilePictograph({
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {/* person — the plain triangle sign */}
+      {/* person — the plain triangle */}
       {id === 'person' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
+          {nounBar}
           <path d="M50 24 L84 84 H16 Z" />
         </>
       )}
@@ -41,22 +46,22 @@ export function ExilePictograph({
       {/* bird — diamond head, outspread wings, two legs */}
       {id === 'bird' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
+          {nounBar}
           <path
             d="M50 22 L65 38 L50 54 L35 38 Z"
             fill="currentColor"
             stroke="none"
           />
           <path d="M14 54 H86" />
-          <path d="M30 54 V78 M64 54 V78" />
-          <path d="M22 78 H38 M56 78 H72" />
+          <path d="M22 54 V74 M40 54 V88 M60 54 V88 M78 54 V74" />
+          <path d="M16 74 H28 M34 88 H46 M54 88 H66 M72 74 H84" />
         </>
       )}
 
       {/* cow — horned head with snout and eyes */}
       {id === 'cow' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
+          {nounBar}
           <path d="M30 36 Q18 20 10 32" />
           <path d="M70 36 Q82 20 90 32" />
           <path d="M28 36 Q50 24 72 36 L72 60 Q72 84 50 84 Q28 84 28 60 Z" />
@@ -71,7 +76,7 @@ export function ExilePictograph({
       {/* spider — body, eyes, eight legs */}
       {id === 'spider' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
+          {nounBar}
           <circle cx="50" cy="58" r="12" />
           <circle cx="45" cy="55" r="2" fill="currentColor" stroke="none" />
           <circle cx="55" cy="55" r="2" fill="currentColor" stroke="none" />
@@ -86,21 +91,95 @@ export function ExilePictograph({
         </>
       )}
 
-      {/* leg — the two-legged pi sign */}
-      {id === 'leg' && (
+      {/* snake — noun bar, horizontal S, diamond head */}
+      {id === 'snake' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M28 30 H72" />
-          <path d="M33 30 V78 M67 30 V78" />
-          <path d="M33 78 H22 M67 78 H78" />
+          {nounBar}
+          <path d="M28 56 Q42 36 56 56 Q68 74 78 56" />
+          <path d="M78 44 L90 56 L78 68 L66 56 Z" />
         </>
       )}
 
-      {/* arm — noun bar over a squared arch with inward hooks */}
+      {/* head — noun bar over the diamond */}
+      {id === 'head' && (
+        <>
+          {nounBar}
+          <path d="M50 30 L70 56 L50 82 L30 56 Z" />
+        </>
+      )}
+
+      {/* tail — noun bar over the sideways S */}
+      {id === 'tail' && (
+        <>
+          {nounBar}
+          <path d="M28 56 Q42 36 56 56 Q68 76 80 56" />
+        </>
+      )}
+
+      {/* egg — noun bar over an oval with its yolk */}
+      {id === 'egg' && (
+        <>
+          {nounBar}
+          <ellipse cx="50" cy="58" rx="19" ry="26" />
+          <circle cx="50" cy="58" r="4" fill="currentColor" stroke="none" />
+        </>
+      )}
+
+      {/* fruit — noun bar over the diamond with a small cup on top */}
+      {id === 'fruit' && (
+        <>
+          {nounBar}
+          <path d="M50 40 L72 66 L50 92 L28 66 Z" />
+          <path
+            d="M38 24 H62 L54 40 H46 Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </>
+      )}
+
+      {/* grass — noun marker over two tufts */}
+      {id === 'grass' && (
+        <>
+          {nounBar}
+          <path d="M22 80 L38 38 L50 80 M50 80 L64 34 L80 80" />
+        </>
+      )}
+
+      {/* tree — noun bar over a triangle on a stem */}
+      {id === 'tree' && (
+        <>
+          {nounBar}
+          <path d="M50 36 L70 62 H30 Z" />
+          <path d="M24 62 H76" />
+          <path d="M50 62 V88" />
+        </>
+      )}
+
+      {/* nest — open-top basket with the nesting mark inside */}
+      {id === 'nest' && (
+        <>
+          {nounBar}
+          <path d="M32 40 V82 H68 V40" />
+          <path d="M40 58 L50 44 L60 58" />
+        </>
+      )}
+
+      {/* leg — noun bar over the pi shaped leg with feet out */}
+      {id === 'leg' && (
+        <>
+          {nounBar}
+          <path d="M28 30 H72" />
+          <path d="M33 30 V78 M33 78 H22" />
+          <path d="M67 30 V78 M67 78 H78" />
+        </>
+      )}
+
+      {/* arm — a U with flanged top, under the noun bar */}
       {id === 'arm' && (
         <>
-          <path d="M18 10 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M26 28 H74 M30 28 V72 H42 M70 28 V72 H58" />
+          {nounBar}
+          <path d="M22 36 H40 V78 H60 V36 H78" />
         </>
       )}
 
@@ -112,7 +191,16 @@ export function ExilePictograph({
         </>
       )}
 
-      {/* eats — verb marker over a lined vessel (POC) */}
+      {/* eat — verb dot over a 日 with the middle stroke extended */}
+      {id === 'eat' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <rect x="32" y="36" width="36" height="42" />
+          <path d="M24 57 H76" />
+        </>
+      )}
+
+      {/* eats — POC vessel glyph, kept for the frozen prototype */}
       {id === 'eats' && (
         <>
           <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
@@ -122,127 +210,70 @@ export function ExilePictograph({
         </>
       )}
 
-      {/* can — the unmarked chevron auxiliary */}
-      {id === 'can' && <path d="M26 62 L50 28 L74 62" />}
-
-      {/* sound — verb marker over a sounding vessel */}
+      {/* sound — verb dot, flanged box, down arrow inside */}
       {id === 'sound' && (
         <>
           <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
-          <rect x="32" y="32" width="36" height="44" rx="3" />
-          <path d="M42 46 H58 M42 58 H58" />
+          <rect x="32" y="32" width="36" height="44" rx="2" />
+          <path d="M20 34 L50 60 L80 34" />
         </>
       )}
 
-      {/* not — the negation spiral */}
-      {id === 'not' && (
-        <path d="M34 30 Q54 20 70 34 Q76 52 58 60 Q40 64 38 50 Q38 38 50 38 Q60 38 60 48" />
-      )}
-
-      {/* fruit — noun marker over a round fruit on a stem */}
-      {id === 'fruit' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <circle cx="50" cy="58" r="18" />
-          <path d="M50 40 V28 M50 28 Q62 24 66 32" />
-        </>
-      )}
-
-      {/* grass — noun marker over two tufts */}
-      {id === 'grass' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M22 80 L38 38 L50 80 M50 80 L64 34 L80 80" />
-        </>
-      )}
-
-      {/* tree — noun marker over a trunk and branches */}
-      {id === 'tree' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M50 84 V42 M50 50 L26 26 M50 50 L74 26 M50 66 L32 50 M50 66 L68 50" />
-        </>
-      )}
-
-      {/* nest — noun marker over a woven bowl */}
-      {id === 'nest' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M26 50 Q50 82 74 50 M26 50 H74" />
-          <path d="M38 62 L44 50 M50 66 V50 M62 62 L56 50" />
-        </>
-      )}
-
-      {/* snake — noun marker over a coiled snake */}
-      {id === 'snake' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M64 28 Q44 22 44 40 Q44 54 60 56 Q76 58 76 72 Q76 84 56 84" />
-          <circle cx="66" cy="28" r="3" fill="currentColor" stroke="none" />
-        </>
-      )}
-
-      {/* eat — verb marker over an open mouth */}
-      {id === 'eat' && (
-        <>
-          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
-          <path d="M26 40 Q50 22 74 40 Q50 78 26 40 Z" />
-          <path d="M38 44 L42 54 M50 44 V56 M62 44 L58 54" />
-        </>
-      )}
-
-      {/* make — verb marker over a shaping tool */}
+      {/* make — verb dot, tilted hammer head, handle, ground line */}
       {id === 'make' && (
         <>
           <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
-          <path d="M26 72 L50 32 L74 72 M38 56 H62" />
+          <path d="M36 36 L62 30 L70 66 L44 72 Z" />
+          <path d="M36 54 L20 62" />
+          <path d="M24 84 H76" />
         </>
       )}
 
-      {/* with — the unmarked instrument zigzag */}
-      {id === 'with' && <path d="M24 32 H44 L32 72 H76" />}
+      {/* can — a large chevron above a smaller one */}
+      {id === 'can' && (
+        <>
+          <path d="M28 52 L50 20 L72 52" />
+          <path d="M36 84 L50 58 L64 84" />
+        </>
+      )}
 
-      {/* and — the unmarked chevron, shared with "can" */}
+      {/* not — verb dot, crossed uprights, diagonal stroke */}
+      {id === 'not' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M34 34 V84 M66 34 V84" />
+          <path d="M26 78 L74 36" />
+        </>
+      )}
+
+      {/* with — an S rotated ninety degrees */}
+      {id === 'with' && (
+        <path d="M22 50 C22 28 46 28 50 50 C54 72 78 72 78 50" />
+      )}
+
+      {/* and — the unmarked chevron */}
       {id === 'and' && <path d="M28 62 L50 28 L72 62" />}
 
-      {/* head — noun bar over the diamond head */}
-      {id === 'head' && (
-        <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <path d="M50 30 L70 56 L50 82 L30 56 Z" />
-        </>
-      )}
-
-      {/* tail — the plain spiral */}
-      {id === 'tail' && (
+      {/* many — the wind swirl */}
+      {id === 'many' && (
         <path d="M34 34 Q54 22 70 38 Q78 56 58 64 Q40 70 38 54 Q38 42 50 42" />
       )}
 
-      {/* egg — noun bar over an oval with its yolk */}
-      {id === 'egg' && (
+      {/* become — verb dot, two uprights, arrow between them */}
+      {id === 'become' && (
         <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <ellipse cx="50" cy="58" rx="19" ry="26" />
-          <circle cx="50" cy="58" r="4" fill="currentColor" stroke="none" />
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M34 34 V82 M66 34 V82" />
+          <path d="M42 56 H60 M54 50 L60 56 L54 62" />
         </>
       )}
 
-      {/* plural — the six-rayed marker */}
-      {id === 'plural' && (
-        <path d="M50 28 V72 M31 39 L69 61 M69 39 L31 61" />
-      )}
-
-      {/* become — the unmarked arrow */}
-      {id === 'become' && (
-        <path d="M24 52 H74 M60 38 L74 52 L60 66" />
-      )}
-
-      {/* small — noun bar over a small enclosed mark */}
+      {/* small — rising tone over an open-top box with a dot */}
       {id === 'small' && (
         <>
-          <path d="M18 12 H82" strokeWidth={strokeWidth * 0.9} />
-          <rect x="34" y="34" width="32" height="32" rx="3" />
-          <circle cx="50" cy="50" r="4" fill="currentColor" stroke="none" />
+          <path d="M32 32 L60 18" />
+          <path d="M32 44 V80 H68 V44" />
+          <circle cx="50" cy="62" r="4" fill="currentColor" stroke="none" />
         </>
       )}
     </svg>
