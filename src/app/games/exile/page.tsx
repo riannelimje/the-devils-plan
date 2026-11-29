@@ -1,0 +1,231 @@
+'use client'
+
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  Images,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react'
+
+import { ExileChamberSheet } from '@/components/exile/ExileChamberSheet'
+import { ExileMap } from '@/components/exile/ExileMap'
+import { ExilePrologue } from '@/components/exile/ExilePrologue'
+import { ZonePictures } from '@/components/exile/ZonePictures'
+import {
+  CenterCard,
+  ChamberLedger,
+  TransmissionLog,
+} from '@/components/exile/ExileSidebar'
+import { useExileProgress } from '@/lib/exile/progress'
+import {
+  ZONES,
+  isZoneRead,
+  readChamberCount,
+  type ZoneDef,
+} from '@/lib/exile/zones'
+
+export default function ExileHubPage() {
+  const reduceMotion = useReducedMotion()
+  const { progress, mounted, markPrologueSeen, resetAll } = useExileProgress()
+  const [prologueOpen, setPrologueOpen] = useState(false)
+  const [replay, setReplay] = useState(false)
+  const [selected, setSelected] = useState<ZoneDef | null>(null)
+  const [compareOpen, setCompareOpen] = useState(false)
+  const [compareZoneId, setCompareZoneId] = useState('3')
+
+  const read = readChamberCount(progress)
+  const zone3 = ZONES.find((zone) => zone.id === '3')
+  const zone3Read = zone3 ? isZoneRead(zone3, progress) : false
+
+  useEffect(() => {
+    if (!mounted) return
+    if (progress.prologueSeen) return
+    setReplay(false)
+    setPrologueOpen(true)
+  }, [mounted, progress.prologueSeen])
+
+  function closePrologue() {
+    markPrologueSeen()
+    setPrologueOpen(false)
+  }
+
+  function replayPrologue() {
+    setReplay(true)
+    setPrologueOpen(true)
+  }
+
+  function openCompare(zoneId: string) {
+    setCompareZoneId(zoneId)
+    setCompareOpen(true)
+  }
+
+  function resetEverything() {
+    if (
+      !window.confirm(
+        'Reset every Exile reading? This clears all chambers and cannot be undone.'
+      )
+    ) {
+      return
+    }
+    resetAll()
+    setSelected(null)
+  }
+
+  return (
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+      <div className="relative min-h-screen bg-[#050505] text-stone-200">
+        {/* Room light */}
+        <div
+          className="pointer-events-none fixed inset-x-0 top-0 h-[520px]"
+          style={{
+            background:
+              'radial-gradient(60% 100% at 50% 0%, rgba(245,181,68,0.08), transparent 70%), radial-gradient(40% 60% at 50% 0%, rgba(153,27,27,0.12), transparent 70%)',
+          }}
+        />
+
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050505]/80 backdrop-blur-xl">
+          <div className="relative mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
+            <Link
+              href="/?season=3"
+              className="inline-flex items-center gap-2 text-xs text-stone-500 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Season 3
+            </Link>
+
+            <span className="pointer-events-none absolute left-1/2 hidden -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.4em] text-stone-500 sm:block">
+              The Exile
+            </span>
+
+            <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={replayPrologue}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-stone-400 transition-colors hover:border-amber-500/40 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+              >
+                <Sparkles className="h-3 w-3" />
+                Prologue
+              </button>
+              <button
+                type="button"
+                onClick={resetEverything}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-stone-400 transition-colors hover:border-red-500/40 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/50"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Reset
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[10px] uppercase tracking-[0.38em] text-amber-400/80">
+                Season III · The Exile
+              </p>
+              <h1 className="mt-3 font-serif text-4xl leading-[1.05] text-stone-100 sm:text-6xl">
+                Decrypt the Hieroglyphs
+              </h1>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone-400 sm:text-base">
+                You have been banished to the Exile. Fourteen chambers surround a
+                single door. The floor is a language — read the stone, and the
+                door will open.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2">
+                <Compass className="h-4 w-4 text-amber-400/80" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
+                  Chambers read
+                </span>
+                <span className="font-mono text-sm font-semibold tabular-nums text-stone-100">
+                  {read}
+                  <span className="text-stone-600">/{ZONES.length}</span>
+                </span>
+              </div>
+
+              <Link
+                href="/games/exile/zone/3"
+                className="group inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+              >
+                {zone3Read ? 'Read Zone III again' : 'Enter Zone III'}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => openCompare('3')}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-stone-300 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+              >
+                <Images className="h-4 w-4" />
+                Compare plates
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div>
+              <ExileMap
+                progress={progress}
+                selectedId={selected?.id ?? null}
+                onSelect={setSelected}
+              />
+            </div>
+
+            <aside className="space-y-4">
+              <CenterCard progress={progress} onSelect={setSelected} />
+              <TransmissionLog />
+              <ChamberLedger
+                progress={progress}
+                selectedId={selected?.id ?? null}
+                onSelect={setSelected}
+              />
+            </aside>
+          </div>
+
+          <footer className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-stone-600">
+              The Devil&apos;s Plan · Season III
+            </p>
+            <p className="max-w-md text-[11px] leading-relaxed text-stone-600">
+              Zone III is open. The other chambers are still being cut — check
+              back as the scribes finish their work.
+            </p>
+          </footer>
+        </main>
+
+        <AnimatePresence>
+          {prologueOpen && (
+            <ExilePrologue
+              replay={replay}
+              onEnter={closePrologue}
+              onSkip={closePrologue}
+            />
+          )}
+        </AnimatePresence>
+
+        <ExileChamberSheet
+          zone={selected}
+          progress={progress}
+          onClose={() => setSelected(null)}
+          onSelect={setSelected}
+          onCompare={openCompare}
+        />
+
+        <ZonePictures
+          open={compareOpen}
+          initialZoneId={compareZoneId}
+          progress={progress}
+          onClose={() => setCompareOpen(false)}
+        />
+      </div>
+    </MotionConfig>
+  )
+}

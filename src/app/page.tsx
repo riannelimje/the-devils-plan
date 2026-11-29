@@ -12,6 +12,7 @@ import {
   SeasonTabs,
   MagicSquareCardVisual,
 } from "@/components/SeasonTabs"
+import { ExileCardVisual } from "@/components/exile/ExileCardVisual"
 
 // Falling symbol component
 function FallingSymbol({ delay }: { delay: number }) {
@@ -142,6 +143,7 @@ export default function Home() {
   const activeSeasonMeta = SEASONS.find((s) => s.season === activeSeason) ?? SEASONS[0]
 
   const getCustomVisual = (gameId: string) => {
+    if (gameId === 'exile') return <ExileCardVisual />
     if (gameId === 'magic-square') return <MagicSquareCardVisual />
     return undefined
   }
