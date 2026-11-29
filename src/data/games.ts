@@ -46,6 +46,18 @@ export const SEASONS: SeasonMeta[] = [
 
 export const GAMES: GameEntry[] = [
   {
+    id: 'exile',
+    season: 3,
+    title: 'Decrypt the Hieroglyphs',
+    description:
+      'The Exile speaks in pictures. Read the floor, name the signs, and earn the rules that open the door.',
+    players: '1',
+    image: '/images/exile/exile-game.jpeg',
+    href: '/games/exile',
+    gameMode: 'single',
+    seasonBadge: 'The Exile',
+  },
+  {
     id: 'magic-square',
     season: 3,
     title: '49 Magic Square',
