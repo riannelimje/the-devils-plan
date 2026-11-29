@@ -99,13 +99,12 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
                 onBlur={() => setHovered(null)}
                 aria-label={`Zone ${zone.number}, ${zone.name} — ${state}`}
                 className={cn(
-                  'group absolute rounded-md border transition-all duration-200',
+                  'group absolute rounded-[2px] border transition-colors duration-200',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black',
                   BORDER_STYLES[state],
                   isHovered || isSelected
                     ? 'border-amber-300/80 bg-amber-300/[0.05]'
-                    : 'bg-transparent',
-                  isCenter && 'rounded-xl'
+                    : 'bg-transparent'
                 )}
                 style={{
                   left: `${(x1 / FLOOR.width) * 100}%`,
@@ -117,8 +116,8 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
                 {/* Seal on the panel frame */}
                 <span
                   className={cn(
-                    'pointer-events-none absolute left-2 top-2 hidden items-center justify-center rounded-full border font-mono text-[10px] font-semibold tracking-wide backdrop-blur-sm transition-transform sm:flex',
-                    isCenter ? 'h-9 w-9' : 'h-8 w-8',
+                    'pointer-events-none absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[9px] font-semibold tracking-wide backdrop-blur-sm transition-transform sm:h-8 sm:w-8 sm:text-[10px]',
+                    isCenter && 'h-8 w-8 sm:h-9 sm:w-9',
                     SEAL_STYLES[state],
                     (isHovered || isSelected) && 'scale-110'
                   )}
@@ -154,7 +153,7 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
       </div>
 
       {/* Caption */}
-      <div className="mt-3 flex min-h-5 items-center justify-between gap-3 px-1">
+      <div className="mt-3 flex min-h-5 flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <p className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
           {caption ? (
             <>
@@ -166,15 +165,30 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
             'Select a chamber to read its ledger'
           )}
         </p>
-        <div className="hidden items-center gap-3 font-mono text-[9px] uppercase tracking-wider text-stone-600 sm:flex">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-stone-500">
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> open
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-stone-300" /> read
+            <span className="relative h-2 w-2 rounded-full border border-amber-400/60">
+              <span className="absolute bottom-0 left-[1px] h-px w-1 bg-amber-400" />
+            </span>
+            in progress
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-stone-600" /> sealed
+            <span className="flex h-3 w-3 items-center justify-center rounded-full bg-stone-300 text-black">
+              <Check className="h-2 w-2" />
+            </span>
+            read
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="flex h-3 w-3 items-center justify-center rounded-full border border-dashed border-amber-500/80 text-amber-500/80">
+              <Hammer className="h-2 w-2" />
+            </span>
+            being cut
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full border border-dashed border-stone-500" /> sealed
           </span>
         </div>
       </div>

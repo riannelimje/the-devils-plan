@@ -17,7 +17,7 @@ import type { ExileProgress } from './progress'
 export const FLOOR = { width: 922, height: 918 } as const
 
 /** The blank panel. No seal, no zone. */
-export const BLANK_BOX = [325, 165, 495, 325] as const
+export const BLANK_BOX = [398, 184, 525, 383] as const
 
 export type ZoneStatus = 'live' | 'cutting' | 'sealed'
 export type DerivedZoneState = 'open' | 'in-progress' | 'read' | 'cutting' | 'sealed'
@@ -31,7 +31,7 @@ export interface InscriptionDef {
 
 export interface ZoneDef {
   id: string
-  /** Display number: 1–6, 8–14, C. */
+  /** Display number: 1–14; the blank panel has no number. */
   number: string
   /** Roman numeral for headings. */
   roman: string
@@ -55,7 +55,7 @@ export const ZONES: ZoneDef[] = [
     number: '1',
     roman: 'I',
     name: 'The Path',
-    box: [5, 5, 215, 160],
+    box: [13, 13, 185, 182],
     status: 'sealed',
     description: 'A figure walks a winding road toward a tree.',
     detail:
@@ -68,7 +68,7 @@ export const ZONES: ZoneDef[] = [
     number: '2',
     roman: 'II',
     name: 'The Arrows',
-    box: [220, 5, 320, 160],
+    box: [190, 13, 368, 182],
     status: 'sealed',
     description: 'Clauses joined by arrows, with Korean glosses under the pieces.',
     detail:
@@ -81,7 +81,7 @@ export const ZONES: ZoneDef[] = [
     number: '3',
     roman: 'III',
     name: 'The Counting Wall',
-    box: [325, 5, 575, 160],
+    box: [373, 13, 644, 182],
     status: 'live',
     description: 'A mural of creatures beside a counting key.',
     detail:
@@ -98,7 +98,7 @@ export const ZONES: ZoneDef[] = [
     number: '4',
     roman: 'IV',
     name: "God's Test",
-    box: [585, 5, 915, 325],
+    box: [648, 13, 909, 383],
     status: 'cutting',
     description: 'A seven-by-seven grid beneath a title glyph.',
     detail:
@@ -111,7 +111,7 @@ export const ZONES: ZoneDef[] = [
     number: '5',
     roman: 'V',
     name: 'The Constellation',
-    box: [5, 165, 215, 325],
+    box: [13, 184, 278, 383],
     status: 'sealed',
     description: 'A constellation stitched across the panel.',
     detail:
@@ -124,7 +124,7 @@ export const ZONES: ZoneDef[] = [
     number: '6',
     roman: 'VI',
     name: 'The Lines',
-    box: [220, 165, 320, 325],
+    box: [282, 184, 397, 383],
     status: 'sealed',
     description: 'Eight lines of unbroken script.',
     detail:
@@ -137,7 +137,7 @@ export const ZONES: ZoneDef[] = [
     number: '8',
     roman: 'VIII',
     name: 'The Numbers',
-    box: [500, 165, 575, 325],
+    box: [525, 184, 643, 383],
     status: 'sealed',
     description: 'A narrow oval crowded with numerals.',
     detail:
@@ -150,7 +150,7 @@ export const ZONES: ZoneDef[] = [
     number: '9',
     roman: 'IX',
     name: 'The Duel',
-    box: [5, 330, 280, 600],
+    box: [13, 389, 284, 610],
     status: 'sealed',
     description: 'A figure pierced by spears.',
     detail:
@@ -163,7 +163,7 @@ export const ZONES: ZoneDef[] = [
     number: '10',
     roman: 'X',
     name: 'The Hanged',
-    box: [645, 330, 915, 600],
+    box: [633, 389, 909, 619],
     status: 'sealed',
     description: 'A body hanging from a branch, bound in rope.',
     detail:
@@ -176,7 +176,7 @@ export const ZONES: ZoneDef[] = [
     number: '11',
     roman: 'XI',
     name: 'The Rules',
-    box: [5, 605, 280, 730],
+    box: [13, 616, 284, 901],
     status: 'sealed',
     description: 'Two title glyphs above six lines.',
     detail:
@@ -189,7 +189,7 @@ export const ZONES: ZoneDef[] = [
     number: '12',
     roman: 'XII',
     name: 'The Orrery',
-    box: [645, 605, 915, 730],
+    box: [633, 624, 909, 726],
     status: 'sealed',
     description: 'A circular star map beside a short inscription.',
     detail:
@@ -202,7 +202,7 @@ export const ZONES: ZoneDef[] = [
     number: '13',
     roman: 'XIII',
     name: 'The Feast',
-    box: [285, 735, 640, 910],
+    box: [286, 733, 633, 901],
     status: 'sealed',
     description: 'Birds and animals piled across a branch.',
     detail:
@@ -215,7 +215,7 @@ export const ZONES: ZoneDef[] = [
     number: '14',
     roman: 'XIV',
     name: 'The Three Faces',
-    box: [645, 735, 915, 910],
+    box: [633, 733, 909, 901],
     status: 'sealed',
     description: 'Three faces, each with its own line of script.',
     detail:
@@ -228,7 +228,7 @@ export const ZONES: ZoneDef[] = [
     number: '7',
     roman: 'VII',
     name: 'The Center',
-    box: [285, 330, 640, 730],
+    box: [286, 389, 633, 726],
     status: 'sealed',
     description: 'The four-colour compass at the heart of the floor.',
     detail:

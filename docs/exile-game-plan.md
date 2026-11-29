@@ -42,20 +42,20 @@ Working names are provisional; they describe what is visibly drawn. Actual readi
 
 | # | Working name | Box `(x1,y1 → x2,y2)` | Visual | Proposed mechanic | Status |
 |---|---|---|---|---|---|
-| 1 | **The Path** | `5,5 → 215,160` | Figure walking a winding path toward a tree; glyph block | Direction / sequence; "goes to" | Sealed |
-| 2 | **The Arrows** | `220,5 → 320,160` | Dense text with arrows between clauses | **Reordering game:** rearrange glyph pieces into a sentence; Korean written under the parts lets you form words. Self-contained — it does not feed the other chambers. | Sealed |
-| 3 | **The Counting Wall** | `325,5 → 575,160` | Left inscription + centre mural + right counting key | Pictographs + numerals; shared signs | **Live — counting key** |
-| 4 | **God's Test** | `585,5 → 915,325` | Title glyph, text block, 7×7 grid | The Trial of God; link to 49 Magic Square | **In transcription** |
-| 5 | **The Constellation** | `5,165 → 215,325` | Star pattern + figure + text | Connect stars into a glyph; celestial sentence | Sealed |
-| 6 | **The Lines** | `220,165 → 320,325` | Eight-line text block | Grammar: plural marker, repetition, word order | Sealed |
-| 8 | **The Numbers** | `500,165 → 575,325` | Vertical oval filled with glyphs | Numerals / counting; read the oval sequence | Sealed |
-| 9 | **The Duel** | `5,330 → 280,600` | Figure pierced by spears; small spearmen around | Capacity / duel; one or two die | Sealed |
-| 10 | **The Hanged** | `645,330 → 915,600` | Figure hanging from a branch, wrapped in rope | Life / death; negation | Sealed |
-| 11 | **The Rules** | `5,605 → 280,730` | Two title glyphs + six lines | The escape rules; capacity | Sealed |
-| 12 | **The Orrery** | `645,605 → 915,730` | Circular star map + text | Time / days; the sixth day | Sealed |
-| 13 | **The Feast** | `285,735 → 640,910` | Birds and animals piled on a branch | Predator / prey; eats / feeds | Sealed |
-| 14 | **The Three Faces** | `645,735 → 915,910` | Three faces with text above each | Plural / people; they / we | Sealed |
-| 7 | **The Center** | `285,330 → 640,730` | Four-colour compass | Hub + final chamber; the chamber ledger | Hub — sealed |
+| 1 | **The Path** | `13,13 → 185,182` | Figure walking a winding path toward a tree; glyph block | Direction / sequence; "goes to" | Sealed |
+| 2 | **The Arrows** | `190,13 → 368,182` | Dense text with arrows between clauses | **Reordering game:** rearrange glyph pieces into a sentence; Korean written under the parts lets you form words. Self-contained — it does not feed the other chambers. | Sealed |
+| 3 | **The Counting Wall** | `373,13 → 644,182` | Left inscription + centre mural + right counting key | Pictographs + numerals; shared signs | **Live — counting key** |
+| 4 | **God's Test** | `648,13 → 909,383` | Title glyph, text block, 7×7 grid | The Trial of God; link to 49 Magic Square | **In transcription** |
+| 5 | **The Constellation** | `13,184 → 278,383` | Star pattern + figure + text | Connect stars into a glyph; celestial sentence | Sealed |
+| 6 | **The Lines** | `282,184 → 397,383` | Eight-line text block | Grammar: plural marker, repetition, word order | Sealed |
+| 8 | **The Numbers** | `525,184 → 643,383` | Vertical oval filled with glyphs | Numerals / counting; read the oval sequence | Sealed |
+| 9 | **The Duel** | `13,389 → 284,610` | Figure pierced by spears; small spearmen around | Capacity / duel; one or two die | Sealed |
+| 10 | **The Hanged** | `633,389 → 909,619` | Figure hanging from a branch, wrapped in rope | Life / death; negation | Sealed |
+| 11 | **The Rules** | `13,616 → 284,901` | Two title glyphs + six lines | The escape rules; capacity | Sealed |
+| 12 | **The Orrery** | `633,624 → 909,726` | Circular star map + text | Time / days; the sixth day | Sealed |
+| 13 | **The Feast** | `286,733 → 633,901` | Birds and animals piled on a branch | Predator / prey; eats / feeds | Sealed |
+| 14 | **The Three Faces** | `633,733 → 909,901` | Three faces with text above each | Plural / people; they / we | Sealed |
+| 7 | **The Center** | `286,389 → 633,726` | Four-colour compass | Hub + final chamber; the chamber ledger | Hub — sealed |
 
 **Zone count:** 13 numbered panels + The Center (Zone 7) = **14 zones**. The blank panel is omitted and The Center inherits its number, so the numbering runs **1–14** with no gaps. The plate viewer follows that same order.
 
@@ -63,32 +63,32 @@ Working names are provisional; they describe what is visibly drawn. Actual readi
 
 ### 1.4 Hotspot data
 
-Use these pixel boxes against the 922 × 918 image. Render them as an SVG overlay with `viewBox="0 0 922 918"`; position the seals with percentages so they stay aligned at any size.
+Use these pixel boxes against the 922 × 918 image. They follow the visible panel frames, including the resized Zone 13 reference box. Render them as an SVG overlay with `viewBox="0 0 922 918"`; position the seals with percentages so they stay aligned at any size.
 
 ```ts
 export const FLOOR = { width: 922, height: 918 } as const
 
 export const ZONE_BOXES = [
-  { id: 1,  box: [5, 5, 215, 160] },
-  { id: 2,  box: [220, 5, 320, 160] },
-  { id: 3,  box: [325, 5, 575, 160] },
-  { id: 4,  box: [585, 5, 915, 325] },
-  { id: 5,  box: [5, 165, 215, 325] },
-  { id: 6,  box: [220, 165, 320, 325] },
-  { id: 8,  box: [500, 165, 575, 325] },
-  { id: 9,  box: [5, 330, 280, 600] },
-  { id: 10, box: [645, 330, 915, 600] },
-  { id: 11, box: [5, 605, 280, 730] },
-  { id: 12, box: [645, 605, 915, 730] },
-  { id: 13, box: [285, 735, 640, 910] },
-  { id: 14, box: [645, 735, 915, 910] },
+  { id: 1,  box: [13, 13, 185, 182] },
+  { id: 2,  box: [190, 13, 368, 182] },
+  { id: 3,  box: [373, 13, 644, 182] },
+  { id: 4,  box: [648, 13, 909, 383] },
+  { id: 5,  box: [13, 184, 278, 383] },
+  { id: 6,  box: [282, 184, 397, 383] },
+  { id: 8,  box: [525, 184, 643, 383] },
+  { id: 9,  box: [13, 389, 284, 610] },
+  { id: 10, box: [633, 389, 909, 619] },
+  { id: 11, box: [13, 616, 284, 901] },
+  { id: 12, box: [633, 624, 909, 726] },
+  { id: 13, box: [286, 733, 633, 901] },
+  { id: 14, box: [633, 733, 909, 901] },
 ] as const
 
 // Zone 7, The Center — the compass in the middle of the floor.
-export const CENTER_BOX = [285, 330, 640, 730] as const
+export const CENTER_BOX = [286, 389, 633, 726] as const
 
 // The blank panel is empty stone: no seal, no zone, no number.
-export const BLANK_BOX = [325, 165, 495, 325] as const
+export const BLANK_BOX = [398, 184, 525, 383] as const
 ```
 
 ### 1.5 Zone 7 — The Center
@@ -456,7 +456,7 @@ interface ExileProgress {
 - `ExileChamberSheet` — live / locked / Center detail drawer with next-chamber link.
 - `ExileSidebar` — `CenterCard`, `ChamberLedger`, `TransmissionLog`.
 - `ExileCardVisual` — Season 3 card art.
-- `ZonePictures` — swipeable 12-plate comparison viewer with filmstrip and keyboard controls.
+- `ZonePictures` — swipeable 14-plate comparison viewer with filmstrip and keyboard controls.
 - Zone 3 page: `src/app/games/exile/zone/3/page.tsx` — wall, mural lightbox, dictionary drawer, guided picker, completion panel.
 
 **Planned / to do:**
