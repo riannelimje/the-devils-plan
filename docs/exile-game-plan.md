@@ -337,6 +337,17 @@ The wall is designed to decipher itself: the same sign reappears across chambers
 - **Includes sealed chambers on purpose.** Digesting a locked chamber's rubbing is how the player recognises signs before that chamber opens. Sealed status is shown in the header but never blocks viewing.
 - **No hints:** the viewer names the chamber and its status only; it never labels glyphs or lists mural subjects.
 
+### 4.8 First-run tutorial (onboarding)
+
+The first visit gets a **pull-revelation coach mark**, not a blocking walkthrough. Research (Nielsen Norman Group on onboarding tutorials, self-determination theory) says push tutorials get skipped and forgotten; help shown at the moment of use, easy to dismiss and replay, teaches better.
+
+- **Trigger:** after the prologue, only when no chambers have been saved. Stored in `the-devils-plan:exile:tutorial:v1`.
+- **Four steps, completed by real actions:** (1) touch the pulsing Zone III seal on the wall → (2) press **Enter the chamber** in the sheet → (3) open the plates and drag once → (4) focus the first answer box. No glyph meaning is ever revealed and no guess is marked wrong.
+- **Autonomy / competence / relatedness:** Skip and Esc everywhere; each step ends in a small success; short scribe-register copy in the existing fiction.
+- **Implementation:** `ExileTutorialProvider` in a shared `src/app/games/exile/layout.tsx` keeps the tour alive across navigation; `ExileCoachMark` renders the spotlight (box-shadow cutout + amber ring) and frosted card; `ExileGuideSheet` is the persistent `?` reference with Replay.
+- **Motion:** spring-animated spotlight and card; pulsing ring; reduced-motion respected. No mascot, confetti, or audio.
+- **Telemetry:** `tutorial_start`, `tutorial_step_complete`, `tutorial_skipped`, `tutorial_complete` go to Vercel only.
+
 ---
 
 ## 5. Release order

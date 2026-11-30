@@ -290,6 +290,7 @@ function ChamberSheetBody({
         {zone.href ? (
           <Link
             href={zone.href}
+            data-tutorial={zone.id === '3' ? 'sheet-enter' : undefined}
             className="group flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
           >
             {read ? 'Revisit the chamber' : 'Enter the chamber'}

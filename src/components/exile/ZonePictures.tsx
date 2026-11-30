@@ -18,6 +18,7 @@ interface ZonePicturesProps {
   initialZoneId: string
   progress: ExileProgress
   onClose: () => void
+  onSwipe?: () => void
 }
 
 /**
@@ -32,6 +33,7 @@ export function ZonePictures({
   initialZoneId,
   progress,
   onClose,
+  onSwipe,
 }: ZonePicturesProps) {
   const [index, setIndex] = useState(0)
 
@@ -48,8 +50,9 @@ export function ZonePictures({
         return (previous + delta + count) % count
       })
       trackExileEvent('plate_swipe', { zone: initialZoneId })
+      onSwipe?.()
     },
-    [initialZoneId]
+    [initialZoneId, onSwipe]
   )
 
   useEffect(() => {

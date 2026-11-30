@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
   ArrowLeft,
@@ -10,6 +11,7 @@ import {
   Check,
   CheckCircle2,
   Eye,
+  HelpCircle,
   Images,
   Info,
   Lightbulb,
@@ -20,7 +22,9 @@ import {
 } from 'lucide-react'
 
 import { ExileDigit } from '@/components/ExileGlyph'
+import { ExileGuideSheet } from '@/components/exile/ExileGuideSheet'
 import { ExilePictograph } from '@/components/exile/ExilePictograph'
+import { useExileTutorial } from '@/components/exile/ExileTutorialProvider'
 import { ZonePictures } from '@/components/exile/ZonePictures'
 import { OthersRead } from '@/components/exile/OthersRead'
 import { cn } from '@/lib/utils'
@@ -179,6 +183,11 @@ function GlyphTile({
           spellCheck={false}
           inputMode={glyph.kind === 'numeral' ? 'numeric' : 'text'}
           aria-label={`Meaning of sign ${inputId}`}
+          data-tutorial={
+            inscriptionId === 'counting-key' && inputId === '1.1'
+              ? 'zone-input'
+              : undefined
+          }
           className={cn(
             'h-9 w-full rounded-md border bg-transparent px-1 text-center font-mono text-[10px] leading-tight outline-none transition-colors sm:text-[11px]',
             resolved
@@ -740,6 +749,7 @@ function InscriptionPanel({
           <button
             type="button"
             onClick={onOpenPlates}
+            data-tutorial={inscription.id === 'counting-key' ? 'zone-plates' : undefined}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-stone-400 transition-colors hover:border-amber-500/40 hover:text-amber-300"
           >
             <Images className="h-3 w-3" /> Plates
@@ -805,7 +815,9 @@ function InscriptionPanel({
 
 export default function Zone3Page() {
   const reduceMotion = useReducedMotion()
+  const router = useRouter()
   const { progress, mounted, saveZone, resetZone } = useExileProgress()
+  const tutorial = useExileTutorial()
   const [mode, setMode] = useState<PlayMode>('freeform')
   const [assignments, setAssignments] = useState<Record<string, string>>({})
   const [hydrated, setHydrated] = useState(false)
@@ -815,6 +827,7 @@ export default function Zone3Page() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareZone, setCompareZone] = useState('3')
   const [hintOpen, setHintOpen] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const readCounts = useReadCounts('3')
 
   useEffect(() => {
@@ -978,6 +991,7 @@ export default function Zone3Page() {
   }
 
   function openPlates(zoneId: string) {
+    tutorial.onPlatesOpen()
     setCompareZone(zoneId)
     setCompareOpen(true)
   }
@@ -1006,6 +1020,15 @@ export default function Zone3Page() {
               Zone III · The Counting Wall
             </span>
             <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setGuideOpen(true)}
+                aria-label="Open the Exile field guide"
+                data-tutorial="guide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-400 transition-colors hover:border-amber-500/40 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={() => setDictionaryOpen(true)}
@@ -1254,7 +1277,20 @@ export default function Zone3Page() {
           open={compareOpen}
           initialZoneId={compareZone}
           progress={progress}
-          onClose={() => setCompareOpen(false)}
+          onSwipe={tutorial.notifyPlateSwipe}
+          onClose={() => {
+            setCompareOpen(false)
+            tutorial.onPlatesClose()
+          }}
+        />
+
+        <ExileGuideSheet
+          open={guideOpen}
+          onClose={() => setGuideOpen(false)}
+          onReplay={() => {
+            tutorial.replay()
+            router.push('/games/exile')
+          }}
         />
       </div>
     </MotionConfig>
