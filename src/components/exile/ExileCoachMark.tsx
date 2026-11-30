@@ -81,7 +81,9 @@ export function ExileCoachMark({
 
     const measure = () => {
       if (disposed) return
-      const element = document.querySelector<HTMLElement>(selector)
+      const element = Array.from(
+        document.querySelectorAll<HTMLElement>(selector)
+      ).find((candidate) => candidate.getBoundingClientRect().width > 0)
       if (!element) {
         if (frame++ < 60) raf = requestAnimationFrame(measure)
         return

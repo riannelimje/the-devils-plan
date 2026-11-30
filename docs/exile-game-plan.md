@@ -336,6 +336,7 @@ The wall is designed to decipher itself: the same sign reappears across chambers
 - **Behaviour:** full-size plate, previous/next arrows on desktop, drag-to-swipe on touch, ArrowLeft / ArrowRight keys, Escape to close, and a filmstrip of all 14 plates for direct jumps.
 - **Includes sealed chambers on purpose.** Digesting a locked chamber's rubbing is how the player recognises signs before that chamber opens. Sealed status is shown in the header but never blocks viewing.
 - **No hints:** the viewer names the chamber and its status only; it never labels glyphs or lists mural subjects.
+- **Sticky companion:** in Zone 3 the mural stays in view while decipherings scroll — a sticky desktop rail in the sidebar, and a compact mobile strip with a one-tap expand that keeps the full rubbing beside the answer boxes. The player no longer has to scroll back up to compare a sign.
 
 ### 4.8 First-run tutorial (onboarding)
 

@@ -16,6 +16,8 @@ import {
   Info,
   Lightbulb,
   Lock,
+  Maximize2,
+  Minimize2,
   PenLine,
   RotateCcw,
   X,
@@ -493,6 +495,85 @@ function DictionaryDrawer({
         </motion.div>
       )}
     </AnimatePresence>
+  )
+}
+
+/**
+ * Mobile companion: a slim, sticky strip that keeps the mural in view while
+ * the player works through the rows. One tap opens the full plate viewer.
+ */
+function MuralPeek({ onOpen }: { onOpen: () => void }) {
+  const [expanded, setExpanded] = useState(false)
+
+  return (
+    <div className="sticky top-14 z-30 -mx-4 mb-5 border-b border-white/[0.07] bg-[#050505]/90 px-4 py-2 backdrop-blur-xl lg:hidden">
+      <div className="flex w-full items-center gap-3 rounded-xl text-left">
+        <button
+          type="button"
+          onClick={onOpen}
+          data-tutorial="zone-plates"
+          aria-label="Open the chamber plates"
+          className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+        >
+          <span className="relative h-11 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border border-white/10 bg-[#f4f0e4]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/exile/zone3-panel.jpg"
+              alt=""
+              className="h-full w-full object-cover object-top"
+            />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300/80">
+              The mural is the key
+            </span>
+            <span className="mt-0.5 block truncate text-[11px] text-stone-400">
+              {expanded ? 'Reading beside the rows' : 'Tap to compare plates'}
+            </span>
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-label={expanded ? 'Collapse mural' : 'Keep mural in view'}
+          aria-pressed={expanded}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-stone-400 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+        >
+          {expanded ? (
+            <Minimize2 className="h-3.5 w-3.5" />
+          ) : (
+            <Maximize2 className="h-3.5 w-3.5" />
+          )}
+        </button>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            key="mural-peek"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            className="overflow-hidden"
+          >
+            <div className="relative mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#f4f0e4]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/exile/zone3-panel.jpg"
+                alt="The Zone 3 mural and its inscriptions"
+                className="max-h-[38vh] w-full object-contain"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-8">
+                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300">
+                  Read the signs here, then type below
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -1088,6 +1169,8 @@ export default function Zone3Page() {
             </div>
           </div>
 
+          <MuralPeek onOpen={() => openPlates('3')} />
+
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="space-y-6">
               <InscriptionPanel
@@ -1133,7 +1216,7 @@ export default function Zone3Page() {
               />
             </div>
 
-            <aside className="space-y-4">
+            <aside className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:self-start">
               <MuralCard onOpen={() => openPlates('3')} />
 
               {mode === 'guided' ? (
