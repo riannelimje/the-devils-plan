@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import type { ExileProgress } from '@/lib/exile/progress'
+import { trackExileEvent } from '@/lib/exile/telemetry'
 import {
   PLATE_ZONES,
   STATE_LABEL,
@@ -40,12 +41,16 @@ export function ZonePictures({
     setIndex(found === -1 ? 0 : found)
   }, [open, initialZoneId])
 
-  const go = useCallback((delta: number) => {
-    setIndex((previous) => {
-      const count = PLATE_ZONES.length
-      return (previous + delta + count) % count
-    })
-  }, [])
+  const go = useCallback(
+    (delta: number) => {
+      setIndex((previous) => {
+        const count = PLATE_ZONES.length
+        return (previous + delta + count) % count
+      })
+      trackExileEvent('plate_swipe', { zone: initialZoneId })
+    },
+    [initialZoneId]
+  )
 
   useEffect(() => {
     if (!open) return

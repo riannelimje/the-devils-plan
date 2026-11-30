@@ -85,12 +85,12 @@ export const ZONES: ZoneDef[] = [
     status: 'live',
     description: 'A mural of creatures beside a counting key.',
     detail:
-      'A mural of people and animals beside a counting key. The first chamber to open. The counting key can be read now; the left inscription is still being cut.',
+      'A mural of people and animals beside a counting key. The first chamber to open. Both inscriptions are cut and ready to solve.',
     panelImage: '/images/exile/zones/zone3-counting-wall.jpg',
     href: '/games/exile/zone/3',
     inscriptions: [
       { id: 'counting-key', name: 'The counting key', available: true },
-      { id: 'left-inscription', name: 'The left inscription', available: false },
+      { id: 'left-inscription', name: 'The left inscription', available: true },
     ],
   },
   {
@@ -232,7 +232,7 @@ export const ZONES: ZoneDef[] = [
     status: 'sealed',
     description: 'The four-colour compass at the heart of the floor.',
     detail:
-      'The four-colour compass at the centre of the floor. The chamber ledger lives here, and the door opens when every chamber is read.',
+      'The four-colour compass at the centre of the floor. The chamber ledger lives here, and the door opens when every chamber is solved.',
     panelImage: '/images/exile/zones/center.png',
     inscriptions: [{ id: 'door', name: 'The door', available: false }],
   },
@@ -260,7 +260,7 @@ export const RELEASE_ORDER = [
 
 export const TRANSMISSIONS = [
   { code: '01', text: 'Zone III opened — the counting key' },
-  { code: '02', text: 'Zone III left inscription in transcription' },
+  { code: '02', text: 'Zone III left inscription opened' },
   { code: '03', text: 'Zone IV being cut' },
 ] as const
 
@@ -330,7 +330,7 @@ export const PLATE_ZONES = DISPLAY_ZONES.filter(
 export const STATE_LABEL: Record<DerivedZoneState, string> = {
   open: 'Open',
   'in-progress': 'In progress',
-  read: 'Read',
+  read: 'Solved',
   cutting: 'In transcription',
   sealed: 'Sealed',
 }

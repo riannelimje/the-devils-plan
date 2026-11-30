@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, Hammer, Images, Lock, X } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { OthersRead } from '@/components/exile/OthersRead'
 import type { ExileProgress } from '@/lib/exile/progress'
 import {
   STATE_LABEL,
@@ -162,6 +163,8 @@ function ChamberSheetBody({
           )}
         </div>
 
+        {(live || read) && <OthersRead zoneId={zone.id} />}
+
         <p className="text-sm leading-relaxed text-stone-400">{zone.detail}</p>
 
         <div className="space-y-2">
@@ -202,7 +205,7 @@ function ChamberSheetBody({
                   </p>
                   <p className="font-mono text-[9px] uppercase tracking-wider text-stone-600">
                     {complete
-                      ? 'Read'
+                      ? 'Solved'
                       : inscription.available
                         ? 'Open'
                         : 'In transcription'}
@@ -216,12 +219,12 @@ function ChamberSheetBody({
         {live && (
           <div className="rounded-xl border border-amber-500/20 bg-amber-500/[0.04] p-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-400/80">
-              {read ? 'Chamber read' : 'The chamber is open'}
+              {read ? 'Chamber solved' : 'The chamber is open'}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-stone-300">
               {read
-                ? 'Every inscription has been read. The stone remembers your hand.'
-                : 'The counting key can be read now. The left inscription is still being cut.'}
+                ? 'Every inscription has been solved. The stone remembers your hand.'
+                : 'Both inscriptions are open. Solve the counting key, then the left block.'}
             </p>
           </div>
         )}
@@ -248,8 +251,8 @@ function ChamberSheetBody({
               The door
             </p>
             <p className="mt-2 text-sm leading-relaxed text-stone-500">
-              The Center opens when every chamber has been read. Until then the
-              compass only turns.
+              The Center opens when every chamber has been solved. Until then
+              the compass only turns.
             </p>
           </div>
         )}
@@ -289,7 +292,7 @@ function ChamberSheetBody({
             href={zone.href}
             className="group flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
           >
-            {read ? 'Read the chamber again' : 'Enter the chamber'}
+            {read ? 'Revisit the chamber' : 'Enter the chamber'}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         ) : (

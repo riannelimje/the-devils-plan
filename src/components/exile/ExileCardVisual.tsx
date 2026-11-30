@@ -50,11 +50,11 @@ export function ExileCardVisual() {
         </p>
         <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-amber-300/80">
           {done >= 2
-            ? 'Zone III read · 2/2 inscriptions'
+            ? 'Zone III solved · 2/2 inscriptions'
             : countingRead
-              ? 'Counting key read · 1/2 inscriptions'
+              ? 'Counting key solved · 1/2 inscriptions'
               : done > 0
-                ? `${done}/2 inscriptions read`
+                ? `${done}/2 inscriptions solved`
                 : 'Counting key awaits'}
         </p>
       </div>
