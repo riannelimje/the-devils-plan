@@ -98,6 +98,7 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
                 onFocus={() => setHovered(zone)}
                 onBlur={() => setHovered(null)}
                 aria-label={`Zone ${zone.number}, ${zone.name} — ${state}`}
+                data-tutorial={zone.id === '3' ? 'map-seal' : undefined}
                 className={cn(
                   'group absolute rounded-[2px] border transition-colors duration-200',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black',

@@ -8,12 +8,14 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
+  HelpCircle,
   Images,
   RotateCcw,
   Sparkles,
 } from 'lucide-react'
 
 import { ExileChamberSheet } from '@/components/exile/ExileChamberSheet'
+import { ExileGuideSheet } from '@/components/exile/ExileGuideSheet'
 import { ExileMap } from '@/components/exile/ExileMap'
 import { ExilePrologue } from '@/components/exile/ExilePrologue'
 import { ZonePictures } from '@/components/exile/ZonePictures'
@@ -24,6 +26,7 @@ import {
 } from '@/components/exile/ExileSidebar'
 import { useExileProgress } from '@/lib/exile/progress'
 import { trackExileEvent } from '@/lib/exile/telemetry'
+import { useExileTutorial } from '@/components/exile/ExileTutorialProvider'
 import {
   ZONES,
   isZoneRead,
@@ -35,8 +38,10 @@ export default function ExileHubPage() {
   const router = useRouter()
   const reduceMotion = useReducedMotion()
   const { progress, mounted, markPrologueSeen, resetAll } = useExileProgress()
+  const tutorial = useExileTutorial()
   const [prologueOpen, setPrologueOpen] = useState(false)
   const [replay, setReplay] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [selected, setSelected] = useState<ZoneDef | null>(null)
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareZoneId, setCompareZoneId] = useState('3')
@@ -52,6 +57,13 @@ export default function ExileHubPage() {
     setPrologueOpen(true)
     trackExileEvent('prologue_start')
   }, [mounted, progress.prologueSeen])
+
+  /* After the prologue, the first-run tour takes the player by the hand. */
+  useEffect(() => {
+    if (!mounted || prologueOpen) return
+    if (Object.keys(progress.zones).length > 0) return
+    tutorial.start(true)
+  }, [mounted, prologueOpen, progress.zones, tutorial])
 
   function closePrologue(via: 'enter' | 'skip') {
     trackExileEvent(via === 'enter' ? 'prologue_enter' : 'prologue_skip')
@@ -124,6 +136,15 @@ export default function ExileHubPage() {
             </span>
 
             <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setGuideOpen(true)}
+                aria-label="Open the Exile field guide"
+                data-tutorial="guide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-400 transition-colors hover:border-amber-500/40 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={replayPrologue}
@@ -247,6 +268,12 @@ export default function ExileHubPage() {
           initialZoneId={compareZoneId}
           progress={progress}
           onClose={() => setCompareOpen(false)}
+        />
+
+        <ExileGuideSheet
+          open={guideOpen}
+          onClose={() => setGuideOpen(false)}
+          onReplay={tutorial.replay}
         />
       </div>
     </MotionConfig>

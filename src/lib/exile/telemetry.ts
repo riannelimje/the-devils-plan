@@ -35,6 +35,10 @@ export type ExileEvent =
   | 'zone_read'
   | 'assisted_mode_used'
   | 'zone_reset'
+  | 'tutorial_start'
+  | 'tutorial_step_complete'
+  | 'tutorial_skipped'
+  | 'tutorial_complete'
 
 export interface ExileEventDetail {
   [key: string]: string | number | boolean | undefined

@@ -82,6 +82,7 @@ One row per milestone, deduplicated by `anon_id` in the count. Retrying an event
 | `zone_read` | all inscriptions complete | **yes** | yes |
 | `assisted_mode_used` | Guided selected | no | yes |
 | `zone_reset` | reset confirmed | no | yes |
+| `tutorial_start` / `tutorial_step_complete` / `tutorial_skipped` / `tutorial_complete` | first-run coach mark | no | yes |
 | `plate_swipe` | viewer moved to another plate | no | yes (low volume, optional) |
 
 Supabase stores only the solved milestones — that is all the social line needs. Vercel gets the funnel for our own analysis.
@@ -243,3 +244,18 @@ The original `exile_solved_counts` view stays in place. The chamber sheet and th
 - If `exile_read_counts` is missing, the row and block lines hide; the chamber line falls back to the original zone view. No game action is blocked.
 - No raw `exile_events` rows are readable with the anon key.
 - `npx tsc --noEmit` and ESLint pass.
+
+---
+
+## 12. Onboarding funnel
+
+The first-run coach mark emits Vercel-only events (no Supabase rows, no PII):
+
+| Event | When |
+|---|---|
+| `tutorial_start` | tutorial begins after the prologue, or is replayed |
+| `tutorial_step_complete` | one of the four steps is completed by a real game action |
+| `tutorial_skipped` | Skip or Esc used, with the step recorded |
+| `tutorial_complete` | the player focuses the first answer box |
+
+Because the provider lives in `src/app/games/exile/layout.tsx`, state survives hub → chamber navigation. The useful production funnel is `tutorial_start → step 1 → step 2 → step 3 → tutorial_complete`; compare skip rate and Zone 3 entry rate against the Vercel funnel events above.
