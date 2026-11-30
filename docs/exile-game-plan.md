@@ -2,7 +2,7 @@
 
 **Status:** Phase 1 built. The hub (`/games/exile`), prologue, 14-zone map, chamber ledger, and Zone 3 chamber (`/games/exile/zone/3`) are live. Zone 3 is 1/2 inscriptions; the other 13 chambers are sealed or in transcription.
 **Last updated:** 2026-11-29
-**Related:** [`docs/exile-language.md`](./exile-language.md) — canonical language notes · [`docs/exile-zone3-build.md`](./exile-zone3-build.md) — Inscription II and Guided 2.0 plan.
+**Related:** [`docs/exile-language.md`](./exile-language.md) — language notes · [`docs/exile-zone3-build.md`](./exile-zone3-build.md) — Inscription II and Guided 2.0 · [`docs/exile-telemetry-plan.md`](./exile-telemetry-plan.md) — player counts and social proof.
 **Routes:** `/games/exile` (hub) · `/games/exile/zone/3` (live chamber) · `/games/exile/poc` (dev reference)
 
 ---
@@ -97,7 +97,7 @@ The compass is **Zone 7, The Center**, a zone and the map's hub. Use it for:
 
 - The **chamber ledger** — one slot per zone (14 slots), arranged around the centre.
 - **Progress rings** for the chambers.
-- The **final door** once every chamber is read.
+- The **final door** once every chamber is solved.
 - A visual anchor that makes the 13-panel map feel like one floor rather than a grid of cards.
 
 Its four colours (red / purple / blue / white) can later group the zones into four domains, but do **not** assign meanings until they are confirmed. For now, treat them as decoration and orientation.
@@ -114,14 +114,14 @@ The full counting key: person 2 arms, snake 0 arms, bird 2 legs, cow 4 legs, sna
 
 - Zone 3 progress should read `1/2 inscriptions` until the left block is added.
 - Both inscriptions are always visible and playable; neither is gated behind the other. Zone 3 is READ when both are complete.
-- Zone 3 is fully complete when both inscriptions are read.
+- Zone 3 is fully complete when both inscriptions are solved.
 - This gives the map a natural "in progress" state and a reason to return.
 
 ---
 
 ## 2. The vision
 
-Turn the POC from a puzzle page into **The Exile**: a 14-zone narrative decipherment game where the floor is the language, the mural is the key, and every chamber you read adds a line to the chamber ledger.
+Turn the POC from a puzzle page into **The Exile**: a 14-zone narrative decipherment game where the floor is the language, the mural is the key, and every chamber you solve adds a line to the chamber ledger.
 
 > A dark room. One lit stone. A door that only opens for someone who can read it.
 
@@ -239,7 +239,7 @@ A short, two-scene CSS/SVG cinematic gives the player a meaningful choice before
 - **Top bar:** back to Season 3, `THE EXILE` wordmark, replay prologue, reset progress. Sound is deferred.
 - **Transmission log:** live release notes in the sidebar.
   > `01 · Zone III opened — the counting key`
-  > `02 · Zone III left inscription in transcription`
+  > `02 · Zone III left inscription opened`
   > `03 · Zone IV being cut`
 - **Mobile:** the image becomes a cinematic hero; a full chamber ledger sits below it. Tiny hotspots are a secondary path on touch.
 - **Locked copy:**
@@ -253,10 +253,10 @@ A short, two-scene CSS/SVG cinematic gives the player a meaningful choice before
 
 **Layout (desktop):**
 
-- Left: the inscription, dominant. Generous spacing, rows numbered `01–04`.
+- Left: both inscriptions, always visible. Generous spacing, rows numbered `01–08`.
 - Right: a **mural card** that opens a full-panel lightbox. The blue ink is the only cool object in the room.
 - Dictionary: a slide-over drawer, grouped **Nouns / Verbs / Numerals**, with confirmed vs. unknown states.
-- Inscription II sits in the rail as a sealed sub-panel: *"The left inscription is in transcription."*
+- Inscription II sits directly below Inscription I. Both are open from the start; there is no lock between the blocks.
 - Footer: one instruction line, not a boxed info bar.
 
 **Inputs:**

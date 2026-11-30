@@ -92,8 +92,8 @@ export function CenterCard({
           </p>
           <p className="mt-1 text-xs leading-relaxed text-stone-500">
             {read === total
-              ? 'Every chamber is read. Two ways out remain.'
-              : 'Chambers read fill the compass. The ledger lives here.'}
+              ? 'Every chamber is solved. Two ways out remain.'
+              : 'Solved chambers fill the compass. The ledger lives here.'}
           </p>
         </div>
       </div>

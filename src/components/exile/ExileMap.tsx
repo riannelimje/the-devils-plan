@@ -162,7 +162,7 @@ export function ExileMap({ progress, selectedId, onSelect }: ExileMapProps) {
               {caption.name}
             </>
           ) : (
-            'Select a chamber to read its ledger'
+            'Select a chamber to see its ledger'
           )}
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-stone-500">

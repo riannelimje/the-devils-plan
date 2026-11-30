@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
@@ -22,8 +22,11 @@ import {
 import { ExileDigit } from '@/components/ExileGlyph'
 import { ExilePictograph } from '@/components/exile/ExilePictograph'
 import { ZonePictures } from '@/components/exile/ZonePictures'
+import { OthersRead } from '@/components/exile/OthersRead'
 import { cn } from '@/lib/utils'
 import { useExileProgress } from '@/lib/exile/progress'
+import { formatOthers, trackExileEvent } from '@/lib/exile/telemetry'
+import { useReadCounts } from '@/lib/exile/useReadCounts'
 import {
   GLYPHS,
   GUIDED_BANK,
@@ -247,6 +250,7 @@ function SentenceRow({
   assignments,
   resolved,
   index,
+  others,
   onGlyphClick,
   onType,
 }: {
@@ -256,10 +260,13 @@ function SentenceRow({
   assignments: Record<string, string>
   resolved: boolean
   index: number
+  others?: number
   onGlyphClick: (id: string) => void
   onType: (id: string, value: string) => void
 }) {
   const gloss = buildGloss(mode, inscriptionId, sentence, assignments)
+  const othersLabel =
+    typeof others === 'number' && others > 0 ? formatOthers(others) : null
 
   return (
     <motion.div
@@ -294,9 +301,19 @@ function SentenceRow({
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="ml-auto mb-2 inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300"
+              className="ml-auto mb-2 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300"
             >
-              <CheckCircle2 className="h-3 w-3" /> read
+              <CheckCircle2 className="h-3 w-3" /> solved
+              {othersLabel && (
+                <span
+                  className="text-emerald-200/60"
+                  title={`${othersLabel} ${
+                    others === 1 ? 'has' : 'have'
+                  } solved this sentence.`}
+                >
+                  · {othersLabel}
+                </span>
+              )}
             </motion.span>
           )}
         </AnimatePresence>
@@ -460,7 +477,7 @@ function DictionaryDrawer({
 
             <p className="border-t border-white/[0.07] p-6 text-[11px] leading-relaxed text-stone-500">
               {mode === 'guided'
-                ? 'Word banks include plausible decoys. A reading is confirmed only when every row using that sign reads.'
+                ? 'Word banks include plausible decoys. A row is solved only when every sign in it is right.'
                 : 'Nothing is given. Every reading you enter is your own — confirmed meanings are added here.'}
             </p>
           </motion.aside>
@@ -666,7 +683,7 @@ function Picker({
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             Decoys are here on purpose. If a reading breaks another row, a nudge
             will tell you where to look — a glyph only counts when the whole
-            sentence reads.
+            sentence is solved.
           </p>
         </div>
       </motion.div>
@@ -685,6 +702,8 @@ function InscriptionPanel({
   mode,
   assignments,
   resolvedIds,
+  sentenceCounts,
+  blockCount,
   onGlyphClick,
   onType,
   onOpenPlates,
@@ -695,6 +714,8 @@ function InscriptionPanel({
   mode: PlayMode
   assignments: Record<string, string>
   resolvedIds: Set<string>
+  sentenceCounts?: Record<string, number>
+  blockCount?: number | null
   onGlyphClick: (id: string) => void
   onType: (id: string, value: string) => void
   onOpenPlates: () => void
@@ -711,6 +732,9 @@ function InscriptionPanel({
             {label}
           </p>
           <h2 className="mt-0.5 text-lg font-medium text-white">{inscription.name}</h2>
+          {complete && blockCount != null && (
+            <OthersRead count={blockCount} subject="block" className="mt-1.5" />
+          )}
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -744,6 +768,7 @@ function InscriptionPanel({
               assignments={assignments}
               resolved={resolvedIds.has(sentence.id)}
               index={index}
+              others={sentenceCounts?.[sentence.id]}
               onGlyphClick={onGlyphClick}
               onType={onType}
             />
@@ -759,7 +784,7 @@ function InscriptionPanel({
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-stone-500">
             The scribes have cut the left block, but it stays sealed until the
-            counting key reads. Finish the four rows above, then come back.
+            counting key is solved. Finish the eight rows above, then come back.
           </p>
         </div>
       )}
@@ -767,8 +792,8 @@ function InscriptionPanel({
       <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] px-5 py-3.5 text-[11px] text-stone-500">
         <Info className="h-3.5 w-3.5 shrink-0" />
         {mode === 'guided'
-          ? 'Choose from the word banks. Decoys look convincing — a row reads only when every sign in it is right.'
-          : 'Type a meaning under each sign. Press Enter to move to the next box. A row reads when every sign in it is right.'}
+          ? 'Choose from the word banks. Decoys look convincing — a row is solved only when every sign in it is right.'
+          : 'Type a meaning under each sign. Press Enter to move to the next box. A row is solved when every sign in it is right.'}
       </div>
     </section>
   )
@@ -790,6 +815,7 @@ export default function Zone3Page() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareZone, setCompareZone] = useState('3')
   const [hintOpen, setHintOpen] = useState(false)
+  const readCounts = useReadCounts('3')
 
   useEffect(() => {
     if (!mounted || hydrated) return
@@ -821,6 +847,25 @@ export default function Zone3Page() {
     return all
   }, [mode, assignments])
 
+  /* Telemetry: a sentence counts once, on the transition to resolved. */
+  const trackedSentences = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    if (!hydrated) return
+    const current = new Set<string>()
+    for (const inscription of INSCRIPTIONS) {
+      for (const id of resolvedByInscription[inscription.id]) current.add(id)
+    }
+    if (trackedSentences.current === null) {
+      trackedSentences.current = current
+      return
+    }
+    for (const id of current) {
+      if (trackedSentences.current.has(id)) continue
+      trackedSentences.current.add(id)
+      trackExileEvent('sentence_read', { zone: '3', inscription: id })
+    }
+  }, [hydrated, resolvedByInscription])
+
   const keyResolved = resolvedByInscription['counting-key'].size === 8
   const leftResolved = resolvedByInscription['left-inscription'].size === 8
   const keySolved = resolvedByInscription['counting-key'].size
@@ -837,6 +882,35 @@ export default function Zone3Page() {
     saveZone('3', { assignments, completedInscriptions: completed })
   }, [assignments, keyResolved, leftResolved, hydrated, saveZone])
 
+  /* Telemetry: one event per milestone, never on first mount. */
+  const tracked = useRef({ entered: false, key: false, left: false, all: false })
+  useEffect(() => {
+    if (!hydrated) return
+    if (!tracked.current.entered) {
+      tracked.current.entered = true
+      trackExileEvent('zone_opened', { zone: '3' })
+      return
+    }
+    if (keyResolved && !tracked.current.key) {
+      tracked.current.key = true
+      trackExileEvent('inscription_read', {
+        zone: '3',
+        inscription: 'counting-key',
+      })
+    }
+    if (leftResolved && !tracked.current.left) {
+      tracked.current.left = true
+      trackExileEvent('inscription_read', {
+        zone: '3',
+        inscription: 'left-inscription',
+      })
+    }
+    if (allSolved && !tracked.current.all) {
+      tracked.current.all = true
+      trackExileEvent('zone_read', { zone: '3' })
+    }
+  }, [hydrated, keyResolved, leftResolved, allSolved])
+
   const nudge = guidedNudge(assignments)
 
   function switchMode(next: PlayMode) {
@@ -849,6 +923,7 @@ export default function Zone3Page() {
     ) {
       return
     }
+    if (next === 'guided') trackExileEvent('assisted_mode_used', { zone: '3' })
     setMode(next)
     setAssignments({})
     setActiveGlyph(null)
@@ -895,6 +970,7 @@ export default function Zone3Page() {
     ) {
       return
     }
+    trackExileEvent('zone_reset', { zone: '3' })
     setAssignments({})
     setActiveGlyph(null)
     setHintOpen(false)
@@ -998,6 +1074,12 @@ export default function Zone3Page() {
                 mode={mode}
                 assignments={assignments}
                 resolvedIds={resolvedByInscription['counting-key']}
+                sentenceCounts={readCounts?.sentences}
+                blockCount={
+                  readCounts
+                    ? (readCounts.inscriptions['counting-key'] ?? 0)
+                    : undefined
+                }
                 onGlyphClick={(id) => {
                   setActiveInscription('counting-key')
                   setActiveGlyph(id)
@@ -1013,6 +1095,12 @@ export default function Zone3Page() {
                 mode={mode}
                 assignments={assignments}
                 resolvedIds={resolvedByInscription['left-inscription']}
+                sentenceCounts={readCounts?.sentences}
+                blockCount={
+                  readCounts
+                    ? (readCounts.inscriptions['left-inscription'] ?? 0)
+                    : undefined
+                }
                 onGlyphClick={(id) => {
                   setActiveInscription('left-inscription')
                   setActiveGlyph(id)
@@ -1066,13 +1154,13 @@ export default function Zone3Page() {
                 <div className="flex items-center gap-2">
                   <Info className="h-4 w-4 text-amber-400/80" />
                   <h2 className="font-mono text-[10px] uppercase tracking-[0.28em] text-amber-400/80">
-                    Reading log
+                    Solve log
                   </h2>
                 </div>
                 <ul className="mt-3 space-y-2 text-xs text-stone-400">
                   <li className="flex items-center gap-2">
                     <Check className={cn('h-3.5 w-3.5', keyResolved ? 'text-emerald-400' : 'text-stone-600')} />
-                    Counting key {keyResolved ? 'read' : 'in progress'}
+                    Counting key {keyResolved ? 'solved' : 'in progress'}
                   </li>
                   <li className="flex items-center gap-2">
                     {leftResolved ? (
@@ -1081,7 +1169,7 @@ export default function Zone3Page() {
                       <Lock className="h-3.5 w-3.5 text-stone-600" />
                     )}
                     Left inscription{' '}
-                    {leftResolved ? 'read' : 'open'}
+                    {leftResolved ? 'solved' : 'open'}
                   </li>
                 </ul>
               </section>
@@ -1099,7 +1187,7 @@ export default function Zone3Page() {
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-400">
-                      Zone III read
+                      Zone III solved
                     </p>
                     <h2 className="mt-2 font-serif text-2xl text-white sm:text-3xl">
                       The counting wall yields its two inscriptions.
@@ -1108,6 +1196,12 @@ export default function Zone3Page() {
                       The bird can make a sound, the person can too, and the fruit
                       cannot. The mural and the script describe the same world.
                     </p>
+                    <OthersRead
+                      zoneId="3"
+                      count={readCounts?.zone}
+                      subject="chamber"
+                      className="mt-3"
+                    />
                   </div>
                   <Link
                     href="/games/exile"
@@ -1124,14 +1218,14 @@ export default function Zone3Page() {
           <p className="mt-8 flex items-center gap-2 text-[11px] text-stone-600">
             <Info className="h-3.5 w-3.5" />
             Your reading is saved in this browser. The plaques are traced from
-            the Zone III stele.
+            the Zone III stele. Anonymous progress counts.
           </p>
         </main>
 
         <div aria-live="polite" className="sr-only">
           {allSolved
-            ? 'Zone III read. Both inscriptions complete.'
-            : `${inscriptionsDone} of 2 inscriptions read. ${totalSolved} of 16 sentences read.`}
+            ? 'Zone III solved. Both inscriptions complete.'
+            : `${inscriptionsDone} of 2 inscriptions solved. ${totalSolved} of 16 sentences solved.`}
         </div>
 
         <AnimatePresence>

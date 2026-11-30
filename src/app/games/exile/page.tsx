@@ -23,6 +23,7 @@ import {
   TransmissionLog,
 } from '@/components/exile/ExileSidebar'
 import { useExileProgress } from '@/lib/exile/progress'
+import { trackExileEvent } from '@/lib/exile/telemetry'
 import {
   ZONES,
   isZoneRead,
@@ -49,15 +50,18 @@ export default function ExileHubPage() {
     if (progress.prologueSeen) return
     setReplay(false)
     setPrologueOpen(true)
+    trackExileEvent('prologue_start')
   }, [mounted, progress.prologueSeen])
 
-  function closePrologue() {
+  function closePrologue(via: 'enter' | 'skip') {
+    trackExileEvent(via === 'enter' ? 'prologue_enter' : 'prologue_skip')
     markPrologueSeen()
     setPrologueOpen(false)
     setReplay(false)
   }
 
   function leaveExile() {
+    trackExileEvent('prologue_skip')
     markPrologueSeen()
     setPrologueOpen(false)
     setReplay(false)
@@ -65,19 +69,26 @@ export default function ExileHubPage() {
   }
 
   function replayPrologue() {
+    trackExileEvent('prologue_start')
     setReplay(true)
     setPrologueOpen(true)
   }
 
   function openCompare(zoneId: string) {
+    trackExileEvent('plates_opened', { zone: zoneId })
     setCompareZoneId(zoneId)
     setCompareOpen(true)
+  }
+
+  function selectZone(zone: ZoneDef) {
+    trackExileEvent('zone_opened', { zone: zone.id })
+    setSelected(zone)
   }
 
   function resetEverything() {
     if (
       !window.confirm(
-        'Reset every Exile reading? This clears all chambers and cannot be undone.'
+        'Reset every Exile solution? This clears all chambers and cannot be undone.'
       )
     ) {
       return
@@ -153,7 +164,7 @@ export default function ExileHubPage() {
               <div className="inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2">
                 <Compass className="h-4 w-4 text-amber-400/80" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
-                  Chambers read
+                  Chambers solved
                 </span>
                 <span className="font-mono text-sm font-semibold tabular-nums text-stone-100">
                   {read}
@@ -165,7 +176,7 @@ export default function ExileHubPage() {
                 href="/games/exile/zone/3"
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
               >
-                {zone3Read ? 'Read Zone III again' : 'Enter Zone III'}
+                {zone3Read ? 'Revisit Zone III' : 'Enter Zone III'}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
 
@@ -185,17 +196,17 @@ export default function ExileHubPage() {
               <ExileMap
                 progress={progress}
                 selectedId={selected?.id ?? null}
-                onSelect={setSelected}
+                onSelect={selectZone}
               />
             </div>
 
             <aside className="min-w-0 space-y-4">
-              <CenterCard progress={progress} onSelect={setSelected} />
+              <CenterCard progress={progress} onSelect={selectZone} />
               <TransmissionLog />
               <ChamberLedger
                 progress={progress}
                 selectedId={selected?.id ?? null}
-                onSelect={setSelected}
+                onSelect={selectZone}
               />
             </aside>
           </div>
@@ -206,7 +217,7 @@ export default function ExileHubPage() {
             </p>
             <p className="max-w-md text-[11px] leading-relaxed text-stone-600">
               Zone III is open. The other chambers are still being cut — check
-              back as the scribes finish their work.
+              back as the scribes finish their work. Anonymous progress counts.
             </p>
           </footer>
         </main>
@@ -215,10 +226,10 @@ export default function ExileHubPage() {
           {prologueOpen && (
             <ExilePrologue
               replay={replay}
-              onEnter={closePrologue}
+              onEnter={() => closePrologue('enter')}
               onLeave={leaveExile}
               onDoorChoice={markPrologueSeen}
-              onSkip={closePrologue}
+              onSkip={() => closePrologue('skip')}
             />
           )}
         </AnimatePresence>
@@ -227,7 +238,7 @@ export default function ExileHubPage() {
           zone={selected}
           progress={progress}
           onClose={() => setSelected(null)}
-          onSelect={setSelected}
+          onSelect={selectZone}
           onCompare={openCompare}
         />
 
