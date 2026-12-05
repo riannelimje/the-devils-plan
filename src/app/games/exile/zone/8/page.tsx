@@ -34,6 +34,7 @@ import {
   correctNumeralCount,
   extractZone3NumeralCarryover,
   filledNumeralCount,
+  isNumeralCorrect,
   isOvalResolved,
   normalizeDigitInput,
   type NumeralDef,
@@ -133,7 +134,7 @@ function NumeralSlot({
       className={cn(
         'group relative flex flex-col items-center rounded-2xl border p-4 transition-colors',
         resolved
-          ? 'border-amber-400/35 bg-amber-400/[0.06]'
+          ? 'border-emerald-400/40 bg-emerald-500/[0.08]'
           : selected && mode === 'guided'
             ? 'border-amber-400/60 bg-amber-400/[0.05] ring-1 ring-amber-400/30'
             : hasValue
@@ -159,7 +160,7 @@ function NumeralSlot({
           </span>
         )}
         {resolved && (
-          <CheckCircle2 className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
         )}
       </div>
 
@@ -170,7 +171,7 @@ function NumeralSlot({
         className={cn(
           'my-3 flex h-16 w-16 items-center justify-center rounded-xl transition-transform',
           mode === 'guided' && !resolved && 'cursor-pointer hover:scale-105',
-          resolved ? 'text-amber-200' : 'text-stone-100'
+          resolved ? 'text-emerald-200' : 'text-stone-100'
         )}
         aria-label={`Select numeral glyph${hasValue ? `, assigned ${normalized}` : ''}`}
       >
@@ -190,7 +191,7 @@ function NumeralSlot({
           className={cn(
             'h-9 w-full rounded-xl border bg-black/50 px-3 text-center font-mono text-sm transition-colors placeholder:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
             resolved
-              ? 'border-amber-400/40 text-amber-200'
+              ? 'border-emerald-400/45 text-emerald-200'
               : hasValue
                 ? 'border-white/20 text-stone-100'
                 : 'border-white/10 text-stone-300'
@@ -204,7 +205,7 @@ function NumeralSlot({
           className={cn(
             'flex h-9 w-full items-center justify-center rounded-xl border font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
             resolved
-              ? 'border-amber-400/40 bg-amber-400/10 text-amber-200'
+              ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200'
               : selected
                 ? 'border-amber-400/70 bg-amber-400/15 text-amber-200'
                 : hasValue
@@ -362,6 +363,7 @@ export default function ExileZone8Page() {
   }, [hydrated, resolved])
 
   function setReading(id: string, value: string) {
+    if (isNumeralCorrect(id, assignments)) return
     setAssignments((previous) => {
       const next = { ...previous }
       if (!value.trim()) {
@@ -374,29 +376,30 @@ export default function ExileZone8Page() {
   }
 
   function assignFromBank(digit: string) {
-    if (resolved) return
-    setAssignments((previous) => {
-      const next = { ...previous }
-      const currentOwner = Object.entries(next).find(
-        ([, val]) => normalizeDigitInput(val) === digit
-      )?.[0]
-      if (currentOwner === selectedId) {
-        delete next[selectedId]
-        return next
-      }
+    if (resolved || isNumeralCorrect(selectedId, assignments)) return
+    const nextAssignments: Record<string, string> = { ...assignments }
+    const currentOwner = Object.entries(nextAssignments).find(
+      ([, val]) => normalizeDigitInput(val) === digit
+    )?.[0]
+    if (currentOwner && isNumeralCorrect(currentOwner, nextAssignments)) {
+      return
+    }
+    if (currentOwner === selectedId) {
+      delete nextAssignments[selectedId]
+    } else {
       if (currentOwner) {
-        delete next[currentOwner]
+        delete nextAssignments[currentOwner]
       }
-      next[selectedId] = digit
-      return next
-    })
+      nextAssignments[selectedId] = digit
+    }
+    setAssignments(nextAssignments)
 
     const currentIndex = NUMERALS.findIndex((item) => item.id === selectedId)
     if (currentIndex !== -1) {
-      const nextEmpty = NUMERALS.slice(currentIndex + 1)
+      const nextUnsolved = NUMERALS.slice(currentIndex + 1)
         .concat(NUMERALS.slice(0, currentIndex))
-        .find((item) => !normalizeDigitInput(assignments[item.id] ?? ''))
-      if (nextEmpty) setSelectedId(nextEmpty.id)
+        .find((item) => !isNumeralCorrect(item.id, nextAssignments))
+      if (nextUnsolved) setSelectedId(nextUnsolved.id)
     }
   }
 
@@ -502,14 +505,14 @@ export default function ExileZone8Page() {
               <span className="text-sm text-stone-600">/ 1 inscription</span>
             </div>
             <div className="flex-1">
-              <ProgressBar value={resolved ? 9 : filledCount} max={9} />
+              <ProgressBar value={correctCount} max={9} />
             </div>
             <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
-              <span>{filledCount}/9 placed</span>
-              {resolved && (
+              <span>{correctCount}/9 solved</span>
+              {!resolved && filledCount > correctCount && (
                 <>
                   <span className="text-stone-700">·</span>
-                  <span className="text-amber-300">9/9 solved</span>
+                  <span>{filledCount}/9 placed</span>
                 </>
               )}
             </div>
@@ -546,7 +549,7 @@ export default function ExileZone8Page() {
                   >
                     {resolved
                       ? 'Oval solved'
-                      : `${filledCount} of 9 assigned`}
+                      : `${correctCount} of 9 solved`}
                   </div>
                 </div>
 
@@ -558,19 +561,25 @@ export default function ExileZone8Page() {
                     <div className="mt-3 flex flex-wrap gap-2">
                       {DIGITS.map((digit) => {
                         const owner = usedDigits.get(digit)
+                        const ownerLocked = owner
+                          ? isNumeralCorrect(owner, assignments)
+                          : false
                         const isOwnerSelected = owner === selectedId
                         return (
                           <button
                             key={digit}
                             type="button"
+                            disabled={ownerLocked}
                             onClick={() => assignFromBank(digit)}
                             className={cn(
                               'flex h-10 w-10 items-center justify-center rounded-xl border font-mono text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
-                              isOwnerSelected
-                                ? 'border-amber-400 bg-amber-400 text-black'
-                                : owner
-                                  ? 'border-white/15 bg-white/[0.06] text-stone-400 hover:border-amber-400/50 hover:text-stone-100'
-                                  : 'border-white/15 bg-zinc-900 text-stone-100 hover:border-amber-400 hover:text-amber-300'
+                              ownerLocked
+                                ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300 opacity-80'
+                                : isOwnerSelected
+                                  ? 'border-amber-400 bg-amber-400 text-black'
+                                  : owner
+                                    ? 'border-white/15 bg-white/[0.06] text-stone-400 hover:border-amber-400/50 hover:text-stone-100'
+                                    : 'border-white/15 bg-zinc-900 text-stone-100 hover:border-amber-400 hover:text-amber-300'
                             )}
                           >
                             {digit}
@@ -589,7 +598,7 @@ export default function ExileZone8Page() {
                       mode={mode}
                       value={assignments[numeral.id] ?? ''}
                       selected={selectedId === numeral.id}
-                      resolved={resolved}
+                      resolved={isNumeralCorrect(numeral.id, assignments)}
                       showClues={showClues || mode === 'guided'}
                       fromZone3Solved={Boolean(zone3Carryover[numeral.id])}
                       onSelect={() => setSelectedId(numeral.id)}

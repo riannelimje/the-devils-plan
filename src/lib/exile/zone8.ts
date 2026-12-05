@@ -111,7 +111,7 @@ export const MODES: Record<
     label: 'Freeform',
     short: 'Type each digit',
     tagline:
-      'Assign 1–9 to the nine signs in the oval. The stone resolves when every digit is placed.',
+      'Assign 1–9 to the nine signs in the oval. Each sign locks in as soon as you place the right digit.',
     input: 'type',
   },
   guided: {
