@@ -49,6 +49,9 @@ export default function ExileHubPage() {
   const read = readChamberCount(progress)
   const zone3 = ZONES.find((zone) => zone.id === '3')
   const zone3Read = zone3 ? isZoneRead(zone3, progress) : false
+  const zone8 = ZONES.find((zone) => zone.id === '8')
+  const zone8Read = zone8 ? isZoneRead(zone8, progress) : false
+  const primaryZone = zone3Read && !zone8Read ? '8' : '3'
 
   useEffect(() => {
     if (!mounted) return
@@ -194,11 +197,30 @@ export default function ExileHubPage() {
               </div>
 
               <Link
-                href="/games/exile/zone/3"
+                href={`/games/exile/zone/${primaryZone}`}
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
               >
-                {zone3Read ? 'Revisit Zone III' : 'Enter Zone III'}
+                {primaryZone === '8'
+                  ? zone8Read
+                    ? 'Revisit Zone VIII'
+                    : 'Enter Zone VIII'
+                  : zone3Read
+                    ? 'Revisit Zone III'
+                    : 'Enter Zone III'}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+
+              <Link
+                href={`/games/exile/zone/${primaryZone === '8' ? '3' : '8'}`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-stone-300 transition-colors hover:border-amber-400/50 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60"
+              >
+                {primaryZone === '8'
+                  ? zone3Read
+                    ? 'Zone III'
+                    : 'Enter Zone III'
+                  : zone8Read
+                    ? 'Zone VIII'
+                    : 'Enter Zone VIII'}
               </Link>
 
               <button
@@ -237,8 +259,9 @@ export default function ExileHubPage() {
               The Devil&apos;s Plan · Season III
             </p>
             <p className="max-w-md text-[11px] leading-relaxed text-stone-600">
-              Zone III is open. The other chambers are still being cut — check
-              back as the scribes finish their work. Anonymous progress counts.
+              Zones III and VIII are open. The other chambers are still being cut
+              — check back as the scribes finish their work. Anonymous progress
+              counts.
             </p>
           </footer>
         </main>

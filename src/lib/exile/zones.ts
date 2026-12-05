@@ -138,12 +138,13 @@ export const ZONES: ZoneDef[] = [
     roman: 'VIII',
     name: 'The Numbers',
     box: [525, 184, 643, 383],
-    status: 'sealed',
+    status: 'live',
     description: 'A narrow oval crowded with numerals.',
     detail:
-      'A narrow oval crowded with numerals. The stone counts something the mural does not show.',
+      "A narrow oval crowded with the nine non-zero numerals beneath the person seal. Zero is absent — on the stone, zero is an empty gap. Deciphering 1–9 prepares you for God's Test.",
     panelImage: '/images/exile/zones/zone8-numbers.png',
-    inscriptions: [{ id: 'inscription', name: 'The numbers', available: false }],
+    href: '/games/exile/zone/8',
+    inscriptions: [{ id: 'numbers', name: 'The numbers', available: true }],
   },
   {
     id: '9',
@@ -262,6 +263,7 @@ export const TRANSMISSIONS = [
   { code: '01', text: 'Zone III opened — the counting key' },
   { code: '02', text: 'Zone III left inscription opened' },
   { code: '03', text: 'Zone IV being cut' },
+  { code: '04', text: 'Zone VIII opened — the numbers' },
 ] as const
 
 export function zoneInscriptionsDone(
