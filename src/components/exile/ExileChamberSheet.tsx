@@ -224,7 +224,11 @@ function ChamberSheetBody({
             <p className="mt-2 text-sm leading-relaxed text-stone-300">
               {read
                 ? 'Every inscription has been solved. The stone remembers your hand.'
-                : 'Both inscriptions are open. Solve the counting key, then the left block.'}
+                : zone.id === '3'
+                  ? 'Both inscriptions are open. Solve the counting key, then the left block.'
+                  : zone.inscriptions.length === 1
+                    ? 'This inscription is open. Enter the chamber to decipher it.'
+                    : 'All inscriptions are open. Enter the chamber to decipher them.'}
             </p>
           </div>
         )}
