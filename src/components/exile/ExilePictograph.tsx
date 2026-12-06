@@ -276,6 +276,32 @@ export function ExilePictograph({
           <circle cx="50" cy="62" r="4" fill="currentColor" stroke="none" />
         </>
       )}
+
+      {/* big — rising tone over an open-top box with a large circle */}
+      {id === 'big' && (
+        <>
+          <path d="M32 32 L60 18" />
+          <path d="M32 44 V80 H68 V44" />
+          <circle cx="50" cy="62" r="10" />
+        </>
+      )}
+
+      {/* kill — verb dot over crossed A-frame */}
+      {id === 'kill' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M50 28 L24 84 M50 28 L76 84 M20 62 H80" />
+        </>
+      )}
+
+      {/* together — falling tone over two crossed spears */}
+      {id === 'together' && (
+        <>
+          <path d="M62 16 L78 28" />
+          <path d="M26 78 L72 32 M74 78 L28 32" />
+          <path d="M58 32 H72 V46 M42 32 H28 V46" />
+        </>
+      )}
     </svg>
   )
 }

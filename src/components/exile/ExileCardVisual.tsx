@@ -40,7 +40,7 @@ export function ExileCardVisual() {
           The Exile
         </span>
         <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-stone-300 backdrop-blur-sm">
-          Zones III &amp; VIII open
+          Zones III · VIII · IX
         </span>
       </div>
 
