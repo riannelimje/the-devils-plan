@@ -152,12 +152,13 @@ export const ZONES: ZoneDef[] = [
     roman: 'IX',
     name: 'The Duel',
     box: [13, 389, 284, 610],
-    status: 'sealed',
+    status: 'live',
     description: 'A figure pierced by spears.',
     detail:
-      'A figure pierced by spears, surrounded by smaller spearmen. The stone records a duel and its cost.',
+      'A giant figure pierced by spears, surrounded by smaller spearmen. Seven glyphs beneath the mural record what numbers can overcome.',
     panelImage: '/images/exile/zones/zone9-duel.png',
-    inscriptions: [{ id: 'inscription', name: 'The duel', available: false }],
+    href: '/games/exile/zone/9',
+    inscriptions: [{ id: 'duel-rule', name: 'The duel', available: true }],
   },
   {
     id: '10',
@@ -264,6 +265,7 @@ export const TRANSMISSIONS = [
   { code: '02', text: 'Zone III left inscription opened' },
   { code: '03', text: 'Zone IV being cut' },
   { code: '04', text: 'Zone VIII opened — the numbers' },
+  { code: '05', text: 'Zone IX opened — the duel' },
 ] as const
 
 export function zoneInscriptionsDone(
