@@ -302,6 +302,84 @@ export function ExilePictograph({
           <path d="M58 32 H72 V46 M42 32 H28 V46" />
         </>
       )}
+
+      {/* human — rising tone over person triangle (possessive/adjectival) */}
+      {id === 'human' && (
+        <>
+          <path d="M32 28 L60 14" />
+          <path d="M50 32 L80 84 H20 Z" />
+        </>
+      )}
+
+      {/* hole — noun bar over concentric circles */}
+      {id === 'hole' && (
+        <>
+          {nounBar}
+          <circle cx="50" cy="56" r="24" />
+          <circle cx="50" cy="56" r="10" />
+        </>
+      )}
+
+      {/* or — unmarked downward V chevron */}
+      {id === 'or' && <path d="M28 34 L50 68 L72 34" />}
+
+      {/* front — rising tone over top-half-shaded diamond */}
+      {id === 'front' && (
+        <>
+          <path d="M32 26 L60 12" />
+          <path d="M50 32 L76 60 L50 88 L24 60 Z" />
+          <path
+            d="M50 32 L76 60 H24 Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </>
+      )}
+
+      {/* left — rising tone over left-half-shaded diamond */}
+      {id === 'left' && (
+        <>
+          <path d="M32 26 L60 12" />
+          <path d="M50 32 L76 60 L50 88 L24 60 Z" />
+          <path
+            d="M50 32 V88 L24 60 Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </>
+      )}
+
+      {/* right — rising tone over right-half-shaded diamond */}
+      {id === 'right' && (
+        <>
+          <path d="M32 26 L60 12" />
+          <path d="M50 32 L76 60 L50 88 L24 60 Z" />
+          <path
+            d="M50 32 L76 60 L50 88 Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </>
+      )}
+
+      {/* see — verb dot over left-pointing angle with inner iris curve */}
+      {id === 'see' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M74 34 L26 58 L74 82" />
+          <path d="M68 38 Q82 58 68 78" />
+          <path d="M54 46 Q64 58 54 70" />
+        </>
+      )}
+
+      {/* hear — verb dot over curved ear-helix around inner dot */}
+      {id === 'hear' && (
+        <>
+          <circle cx="50" cy="12" r="5" fill="currentColor" stroke="none" />
+          <path d="M36 42 C36 28 68 28 68 48 C68 62 54 66 54 76 C54 84 44 86 38 80" />
+          <circle cx="50" cy="50" r="4.5" fill="currentColor" stroke="none" />
+        </>
+      )}
     </svg>
   )
 }
