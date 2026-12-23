@@ -219,12 +219,16 @@ export const ZONES: ZoneDef[] = [
     roman: 'XIV',
     name: 'The Three Faces',
     box: [633, 733, 909, 901],
-    status: 'sealed',
-    description: 'Three faces, each with its own line of script.',
+    status: 'live',
+    description: 'Three faces beside two blocks of script.',
     detail:
-      'Three faces, each with its own line of script. The stone records a plural people.',
+      'Three faces — front, left, and right — beside two blocks of script. Together they record the seven openings of the human head: mouth, eyes, and ears.',
     panelImage: '/images/exile/zones/zone14-three-faces.png',
-    inscriptions: [{ id: 'inscription', name: 'The three faces', available: false }],
+    href: '/games/exile/zone/14',
+    inscriptions: [
+      { id: 'left-block', name: 'The seven holes', available: true },
+      { id: 'right-block', name: 'Sight and hearing', available: true },
+    ],
   },
   {
     id: 'c',
@@ -268,6 +272,7 @@ export const TRANSMISSIONS = [
   { code: '04', text: 'Zone VIII opened — the numbers' },
   { code: '05', text: 'Zone IX opened — the duel' },
   { code: '06', text: 'Zone XIII opened — the feast' },
+  { code: '07', text: 'Zone XIV opened — the three faces' },
 ] as const
 
 export function zoneInscriptionsDone(
