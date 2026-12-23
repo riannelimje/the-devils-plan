@@ -205,12 +205,13 @@ export const ZONES: ZoneDef[] = [
     roman: 'XIII',
     name: 'The Feast',
     box: [286, 733, 633, 901],
-    status: 'sealed',
+    status: 'live',
     description: 'Birds and animals piled across a branch.',
     detail:
-      'Birds and animals piled across a branch. The stone records predator and prey.',
+      'Birds and animals piled across a branch. Two short lines record what the black birds do to the dead, and why the dead make no sound.',
     panelImage: '/images/exile/zones/zone13-feast.png',
-    inscriptions: [{ id: 'inscription', name: 'The feast', available: false }],
+    href: '/games/exile/zone/13',
+    inscriptions: [{ id: 'feast', name: 'The feast', available: true }],
   },
   {
     id: '14',
@@ -266,6 +267,7 @@ export const TRANSMISSIONS = [
   { code: '03', text: 'Zone IV being cut' },
   { code: '04', text: 'Zone VIII opened — the numbers' },
   { code: '05', text: 'Zone IX opened — the duel' },
+  { code: '06', text: 'Zone XIII opened — the feast' },
 ] as const
 
 export function zoneInscriptionsDone(

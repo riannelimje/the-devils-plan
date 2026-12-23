@@ -53,8 +53,17 @@ export default function ExileHubPage() {
   const zone8Read = zone8 ? isZoneRead(zone8, progress) : false
   const zone9 = ZONES.find((zone) => zone.id === '9')
   const zone9Read = zone9 ? isZoneRead(zone9, progress) : false
-  const primaryZone =
-    !zone3Read ? '3' : !zone8Read ? '8' : !zone9Read ? '9' : '3'
+  const zone13 = ZONES.find((zone) => zone.id === '13')
+  const zone13Read = zone13 ? isZoneRead(zone13, progress) : false
+  const primaryZone = !zone3Read
+    ? '3'
+    : !zone8Read
+      ? '8'
+      : !zone9Read
+        ? '9'
+        : !zone13Read
+          ? '13'
+          : '3'
 
   useEffect(() => {
     if (!mounted) return
@@ -203,25 +212,35 @@ export default function ExileHubPage() {
                 href={`/games/exile/zone/${primaryZone}`}
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
               >
-                {primaryZone === '9'
-                  ? zone9Read
-                    ? 'Revisit Zone IX'
-                    : 'Enter Zone IX'
-                  : primaryZone === '8'
-                    ? zone8Read
-                      ? 'Revisit Zone VIII'
-                      : 'Enter Zone VIII'
-                    : zone3Read
-                      ? 'Revisit Zone III'
-                      : 'Enter Zone III'}
+                {primaryZone === '13'
+                  ? zone13Read
+                    ? 'Revisit Zone XIII'
+                    : 'Enter Zone XIII'
+                  : primaryZone === '9'
+                    ? zone9Read
+                      ? 'Revisit Zone IX'
+                      : 'Enter Zone IX'
+                    : primaryZone === '8'
+                      ? zone8Read
+                        ? 'Revisit Zone VIII'
+                        : 'Enter Zone VIII'
+                      : zone3Read
+                        ? 'Revisit Zone III'
+                        : 'Enter Zone III'}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
 
-              {(['3', '8', '9'] as const)
+              {(['3', '8', '9', '13'] as const)
                 .filter((id) => id !== primaryZone)
                 .map((id) => {
                   const label =
-                    id === '3' ? 'Zone III' : id === '8' ? 'Zone VIII' : 'Zone IX'
+                    id === '3'
+                      ? 'Zone III'
+                      : id === '8'
+                        ? 'Zone VIII'
+                        : id === '9'
+                          ? 'Zone IX'
+                          : 'Zone XIII'
                   return (
                     <Link
                       key={id}
@@ -269,9 +288,9 @@ export default function ExileHubPage() {
               The Devil&apos;s Plan · Season III
             </p>
             <p className="max-w-md text-[11px] leading-relaxed text-stone-600">
-              Zones III, VIII, and IX are open. The other chambers are still
-              being cut — check back as the scribes finish their work. Anonymous
-              progress counts.
+              Zones III, VIII, IX, and XIII are open. The other chambers are
+              still being cut — check back as the scribes finish their work.
+              Anonymous progress counts.
             </p>
           </footer>
         </main>
