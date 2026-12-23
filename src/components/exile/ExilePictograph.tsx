@@ -380,6 +380,24 @@ export function ExilePictograph({
           <circle cx="50" cy="50" r="4.5" fill="currentColor" stroke="none" />
         </>
       )}
+
+      {/* black — rising tone over trapezoid charcoal root and two colour dots */}
+      {id === 'black' && (
+        <>
+          <path d="M32 24 L60 10" />
+          <path d="M34 38 H66 L76 66 H24 Z" />
+          <circle cx="40" cy="82" r="4.5" fill="currentColor" stroke="none" />
+          <circle cx="60" cy="82" r="4.5" fill="currentColor" stroke="none" />
+        </>
+      )}
+
+      {/* dead — rising tone over crossed A-frame */}
+      {id === 'dead' && (
+        <>
+          <path d="M32 24 L60 10" />
+          <path d="M50 32 L24 86 M50 32 L76 86 M20 64 H80" />
+        </>
+      )}
     </svg>
   )
 }
